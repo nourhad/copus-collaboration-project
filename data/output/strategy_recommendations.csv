@@ -1,0 +1,216 @@
+enseignant_chercheur,laboratoire,h_index,percentile_h_index_recensement,citation_count,sujets_porteurs_alignes_avec_profil,partenaire_collaboration_suggere,similarite_partenaire
+SAMIR.CHTITA,Laboratoire de Chimie Analytique et Moléculaire,37,99.5,4323,admet; docking molecular; molecular docking,MOHAMMED.BELGHITI,0.3885
+MOHAMMED.BERRADA,Laboratoire Biologie et Santé,32,99.1,4218,-,OMAR.TANANE,0.2658
+MOHAMMED.BELGHITI,Laboratoire de Chimie Physique des Matériaux Appliqués,31,98.6,3084,-,ABDESLAM.ELASSYRY,0.7243
+SAID.GMOUH,Laboratoire d'Ingénierie et de Matériaux,30,98.1,3356,-,OMAR.TANANE,0.2945
+MOHAMED.TALEA,Laboratoire de Traitement de l'Information,25,96.3,2525,-,MOHAMED.AZZOUAZI,0.4088
+MHAMMED.MAZROUI,Laboratoire de Physique de la Matière Condensée,25,96.3,1935,-,,
+YOUNES.ABBOUD,Laboratoire de Chimie Physique des Matériaux Appliqués,25,96.3,2824,-,ABDESLAM.ELASSYRY,0.5303
+FOUAD.DAMIRI,Laboratoire Biologie et Santé,25,96.3,1887,-,,
+SAID.OUASKIT,Laboratoire de Physique de la Matière Condensée,24,95.3,1716,-,,
+MOHAMED.SAMIR,"Géosciences, Géomatique et Environnement",24,95.3,3374,-,,
+MOHAMED.BENNAI,Laboratoire de Physique de la Matière Condensée,23,94.9,1710,-,,
+BOUAZZA.BRAIKAT,Laboratoire de Physique de la Matière Condensée,22,94.4,1174,-,,
+MINA.OUMAM,Laboratoire d'Ingénierie et de Matériaux,21,93.5,1275,-,OMAR.TANANE,0.3529
+RACHID.SAILE,Laboratoire Biologie et Santé,21,93.5,1700,-,,
+SAID.BELAAOUAD,Laboratoire de Chimie Physique des Matériaux Appliqués,20,92.6,1428,-,MHAMMED.ELKOUALI,0.3181
+ABDESLAM.ELASSYRY,Laboratoire d'Ingénierie et de Matériaux,20,92.6,1875,-,MOHAMMED.BELGHITI,0.7243
+MHAMMED.ELKOUALI,Laboratoire de Chimie Analytique et Moléculaire,19,92.1,1169,molecular docking,MOHAMMED.BELGHITI,0.3184
+ADIL.EDDIAI,Laboratoire de Physique de la Matière Condensée,18,91.2,1087,-,Mourad.ELHABCHI,0.2745
+ABDELMJID.ABOURRICHE,Laboratoire Biologie et Santé,18,91.2,1400,-,MOHAMMED.BELGHITI,0.3746
+FAOUZIA.BENABBOU,Laboratoire d'Intelligence Artificielle et Systèmes,17,90.7,970,-,ELHABIB.BENLAHMAR,0.5256
+FAOUZIYA.HAISSEN,"Géosciences, Géomatique et Environnement",16,88.4,659,-,,
+OMAR.TANANE,Laboratoire de Chimie Physique des Matériaux Appliqués,16,88.4,2036,-,YOUSSEF.NAIMI,0.4328
+ABDESSAMAD.BELANGOUR,Laboratoire d'Intelligence Artificielle et Systèmes,16,88.4,1024,-,ELHABIB.BENLAHMAR,0.3865
+NAWAL.SAEL,Laboratoire d'Intelligence Artificielle et Systèmes,16,88.4,1002,-,MOHAMED.AZZOUAZI,0.5527
+ELHABIB.BENLAHMAR,Technologie de l'Information et Modélisation,16,88.4,1357,-,FAOUZIA.BENABBOU,0.5256
+ABDELKBIR.ERROUGUI,Laboratoire de Chimie Analytique et Moléculaire,15,86.5,665,admet; molecular docking,MOHAMMED.BELGHITI,0.3152
+IMANE.YAMARI,Laboratoire de Chimie Analytique et Moléculaire,15,86.5,708,admet; docking molecular; molecular docking,ANASS.KETTANI,0.3726
+CHAOUKI.SADIK,Laboratoire de Chimie Physique des Matériaux Appliqués,15,86.5,920,-,MINA.OUMAM,0.3216
+SIHAM.SLASSI,Laboratoire d'Ingénierie et de Matériaux,15,86.5,551,-,SAMIR.CHTITA,0.3855
+KAMAL.ABDERRAFI,Laboratoire d'Ingénierie et de Matériaux,14,86.0,808,-,OTHMANE.DAOUDI,0.3061
+AHMED.FEKRI,"Géosciences, Géomatique et Environnement",13,83.3,555,-,,
+MOSTAFA.OUKASSOU,"Géosciences, Géomatique et Environnement",13,83.3,445,-,,
+LOUBNA.BENIDIRE,Laboratoire d'Ecologie et d'Environnement,13,83.3,407,-,,
+RACHIDA.AITABDELOUAHID,Laboratoire d'Intelligence Artificielle et Systèmes,13,83.3,802,-,TARIK.AHAJJAM,0.3567
+ANASS.KETTANI,Laboratoire Biologie et Santé,13,83.3,617,-,SAMIR.CHTITA,0.3851
+ABDELAZIZ.MARZAK,Technologie de l'Information et Modélisation,13,83.3,676,-,SANAA.ELFILALI,0.4086
+ASMAA.BENBIYI,Laboratoire de Chimie Physique des Matériaux Appliqués,12,81.4,352,-,,
+WADI.BADRI,Laboratoire d'Ecologie et d'Environnement,12,81.4,573,-,,
+OMAR.ZAKARY,"Laboratoire d'Analyse, Modélisation et Simulation",12,81.4,418,-,DRISS.BOUGGAR,0.3252
+ABDELILAH.AKOUIBAA,Laboratoire d'Ingénierie et de Matériaux,12,81.4,307,-,,
+ISSAM.ATOUF,Laboratoire de Traitement de l'Information,11,78.6,340,-,NAWAL.SAEL,0.3692
+YOUSSEF.NAIMI,Laboratoire de Traitement de l'Information,11,78.6,427,-,OMAR.TANANE,0.4328
+MOHAMED.IDIRI,Laboratoire de Physique de la Matière Condensée,11,78.6,616,hydrogen storage,,
+MUSTAPHA.MOUFLIH,"Géosciences, Géomatique et Environnement",11,78.6,820,-,,
+BOUBKER.MEHDAOUI,Laboratoire de Chimie Physique des Matériaux Appliqués,11,78.6,2345,-,Abderrazak.BOUBEKRI,0.3756
+SANAA.ELFILALI,Laboratoire d'Intelligence Artificielle et Systèmes,11,78.6,897,-,SOUFIANE.ARDCHIR,0.4313
+NADIA.BARHOUN,"Géosciences, Géomatique et Environnement",10,74.9,606,-,,
+SOUFIANE.MAIMOUNI,"Géosciences, Géomatique et Environnement",10,74.9,269,-,,
+MOHAMED.RADID,Laboratoire de Chimie Analytique et Moléculaire,10,74.9,319,-,HIND.BOUZOUBAA,0.5971
+MOHAMMED.EZZINE,Laboratoire de Chimie Physique des Matériaux Appliqués,10,74.9,357,-,,
+Soufiane.ZERRAF,Laboratoire de Chimie Physique des Matériaux Appliqués,10,74.9,228,-,,
+HASSAN.FOUGRACH,Laboratoire d'Ecologie et d'Environnement,10,74.9,288,-,,
+HALIMA.LEBRAZI,Laboratoire Biologie et Santé,10,74.9,292,-,,
+HASSAN.TAKI,Laboratoire Biologie et Santé,10,74.9,298,-,,
+MOURAD.BENLATTAR,Laboratoire de Physique de la Matière Condensée,9,71.2,205,-,,
+LAILA.BENNANI,Laboratoire de Chimie Analytique et Moléculaire,9,71.2,189,-,,
+AZIZ.BOUTOUIL,Laboratoire de Chimie Physique des Matériaux Appliqués,9,71.2,381,-,ABDESLAM.ELASSYRY,0.6309
+HANAN.ELAOUOUAD,Laboratoire d'Ecologie et d'Environnement,9,71.2,262,-,,
+NACEUR.ACHTAICH,Laboratoire d'Intelligence Artificielle et Systèmes,9,71.2,305,-,MOHAMED.RADID,0.2772
+Imane.AGMOUR,"Laboratoire d'Analyse, Modélisation et Simulation",9,71.2,196,-,,
+SOUMIA.MORDANE,Laboratoire d'Ingénierie et de Matériaux,9,71.2,425,-,,
+MOHAMED.AZZOUAZI,Technologie de l'Information et Modélisation,9,71.2,427,-,NAWAL.SAEL,0.5527
+ABDELLATIF.SLIMANI,Laboratoire de Traitement de l'Information,8,64.2,105,-,,
+Mourad.ELHABCHI,Laboratoire de Traitement de l'Information,8,64.2,187,-,ADIL.EDDIAI,0.2745
+ABDENBI.KHOUAJA,Laboratoire de Physique de la Matière Condensée,8,64.2,474,-,,
+AOUATIF.DEZAIRI,Laboratoire de Physique de la Matière Condensée,8,64.2,259,-,,
+IMAD.ACHIK,Laboratoire de Physique de la Matière Condensée,8,64.2,150,-,,
+ZOUBIDA.SAKHI,Laboratoire de Physique de la Matière Condensée,8,64.2,170,-,,
+OUAFA.ELHAMMOUMI,"Géosciences, Géomatique et Environnement",8,64.2,198,-,,
+KARIMA.SAMIR,Laboratoire d'Ecologie et d'Environnement,8,64.2,230,-,SAMIRA.SERGHAT,0.3991
+SARA.OUAHABI,Laboratoire d'Intelligence Artificielle et Systèmes,8,64.2,152,-,SOUFIANE.ARDCHIR,0.4279
+ADNANE.BOUKHOUIMA,"Laboratoire d'Analyse, Modélisation et Simulation",8,64.2,402,-,DRISS.BOUGGAR,0.2706
+SMAHANE.SAADI,"Laboratoire d'Analyse, Modélisation et Simulation",8,64.2,181,-,DRISS.BOUGGAR,0.2995
+DRISS.RADALLAH,Laboratoire Biologie et Santé,8,64.2,190,-,,
+HOUDA.BENNANI,Laboratoire Biologie et Santé,8,64.2,458,-,,
+SOUMIA.BELOUAFA,Laboratoire Biologie et Santé,8,64.2,233,-,,
+YASSINE.ELGHOUMARI,Technologie de l'Information et Modélisation,8,64.2,298,-,NAWAL.SAEL,0.3653
+ABDELKRIM.KARTOUNI,Laboratoire de Physique de la Matière Condensée,7,55.8,132,-,,
+ABDELLAH.HAMDAOUI,Laboratoire de Physique de la Matière Condensée,7,55.8,122,-,,
+OTHMANE.DAOUDI,Laboratoire de Physique de la Matière Condensée,7,55.8,157,-,KAMAL.ABDERRAFI,0.3061
+FATHALLAAH.BAZI,Laboratoire de Chimie Analytique et Moléculaire,7,55.8,209,-,,
+MOHAMED.MOUMOU,Laboratoire de Chimie Analytique et Moléculaire,7,55.8,138,-,,
+Imane.BOUMANCHAR,Laboratoire de Chimie Physique des Matériaux Appliqués,7,55.8,390,-,,
+SAID.BAKKALI,Laboratoire de Chimie Physique des Matériaux Appliqués,7,55.8,165,-,ABDESLAM.ELASSYRY,0.3037
+FOUZIA.ELAZZABY,Laboratoire d'Intelligence Artificielle et Systèmes,7,55.8,145,-,,
+Abdelmalek.ABOUSSOROR,"Laboratoire d'Analyse, Modélisation et Simulation",7,55.8,151,-,,
+HANANE.FERJOUCHIA,"Laboratoire d'Analyse, Modélisation et Simulation",7,55.8,220,-,,
+HASSAN.LAARABI,"Laboratoire d'Analyse, Modélisation et Simulation",7,55.8,269,-,DRISS.BOUGGAR,0.4413
+Sara.BIDAH,"Laboratoire d'Analyse, Modélisation et Simulation",7,55.8,162,-,DRISS.BOUGGAR,0.2850
+RHMA.ADHIRI,Laboratoire d'Ingénierie et de Matériaux,7,55.8,243,-,,
+KHALID.KANDALI,Technologie de l'Information et Modélisation,7,55.8,246,-,MOHAMED.TALEA,0.3580
+SAID.NOUH,Technologie de l'Information et Modélisation,7,55.8,190,-,,
+SOUFIANE.ARDCHIR,Technologie de l'Information et Modélisation,7,55.8,126,-,NAWAL.SAEL,0.5341
+SOUMAYA.OUNACER,Technologie de l'Information et Modélisation,7,55.8,187,-,NAWAL.SAEL,0.5226
+TARIK.AHAJJAM,Technologie de l'Information et Modélisation,7,55.8,200,-,SANAA.ELFILALI,0.3570
+Abdelmoghit.ZAARANE,Laboratoire de Traitement de l'Information,6,48.8,117,-,,
+AHMED.EDDAOUI,Laboratoire de Traitement de l'Information,6,48.8,147,-,AMAL.ZAOUCH,0.3618
+HICHAM.BAHRI,Laboratoire de Traitement de l'Information,6,48.8,89,-,,
+TARIK.CHAFIQ,Laboratoire de Traitement de l'Information,6,48.8,144,-,MOHAMED.AZZOUAZI,0.3369
+TAOUFIK.SAID,Laboratoire de Physique de la Matière Condensée,6,48.8,84,-,,
+ABDESSAMAD.GHAFIRI,"Géosciences, Géomatique et Environnement",6,48.8,256,-,,
+DRISS.BORIKY,Laboratoire de Chimie Analytique et Moléculaire,6,48.8,207,-,,
+LAMIA.BOURJA,Laboratoire de Chimie Analytique et Moléculaire,6,48.8,119,-,,
+MOUNA.BOUAMRANI,Laboratoire de Chimie Analytique et Moléculaire,6,48.8,133,-,OMAR.TANANE,0.2630
+LAILA.LAASRI,Laboratoire de Chimie Physique des Matériaux Appliqués,6,48.8,143,-,MINA.OUMAM,0.2619
+MOHAMMED.AITDAOUD,Laboratoire d'Intelligence Artificielle et Systèmes,6,48.8,60,-,MOHAMED.RADID,0.3661
+MOSTAFA.HANOUNE,Laboratoire d'Intelligence Artificielle et Systèmes,6,48.8,103,-,MOHAMED.AZZOUAZI,0.4115
+FOUAD.LAHMIDI,"Laboratoire d'Analyse, Modélisation et Simulation",6,48.8,102,-,DRISS.BOUGGAR,0.3183
+LATIFA.HAJJI,Laboratoire d'Ingénierie et de Matériaux,6,48.8,238,-,,
+Karima.MOHTADI,Laboratoire Biologie et Santé,6,48.8,144,-,,
+RACHID.ESSAMOUD,"Géosciences, Géomatique et Environnement",5,41.4,115,-,,
+BAHIJA.MOUNIR,Laboratoire de Chimie Analytique et Moléculaire,5,41.4,61,-,,
+SAMIA.YOUSFI,Laboratoire de Chimie Analytique et Moléculaire,5,41.4,97,-,OMAR.TANANE,0.2797
+LATIFA.ROHI,Laboratoire d'Ecologie et d'Environnement,5,41.4,72,-,,
+NADIA.IOUNES,Laboratoire d'Ecologie et d'Environnement,5,41.4,62,-,,
+ABDELAZIZ.ETTAOUFIK,Laboratoire d'Intelligence Artificielle et Systèmes,5,41.4,87,-,ELHABIB.BENLAHMAR,0.3606
+DRISS.BOUGGAR,Laboratoire d'Intelligence Artificielle et Systèmes,5,41.4,46,-,HASSAN.LAARABI,0.4413
+NABIL.AHARRANE,Laboratoire d'Intelligence Artificielle et Systèmes,5,41.4,67,-,,
+HAMZA.BOUTAYEB,"Laboratoire d'Analyse, Modélisation et Simulation",5,41.4,78,-,DRISS.BOUGGAR,0.3020
+JAMAL.BOUYAGHROUMNI,"Laboratoire d'Analyse, Modélisation et Simulation",5,41.4,160,-,DRISS.BOUGGAR,0.2664
+Abderrazak.BOUBEKRI,Laboratoire d'Ingénierie et de Matériaux,5,41.4,67,-,BOUBKER.MEHDAOUI,0.3756
+LAILA.MOUAKKIR,Laboratoire d'Ingénierie et de Matériaux,5,41.4,72,-,,
+AICHA.NORDINE,Laboratoire Biologie et Santé,5,41.4,59,cannabis,,
+SAMIRA.SERGHAT,Laboratoire Biologie et Santé,5,41.4,89,-,KARIMA.SAMIR,0.3991
+ICHRAK.BENAMRI,Technologie de l'Information et Modélisation,5,41.4,154,-,ANASS.KETTANI,0.2547
+MOUNIR.SADIQ,Technologie de l'Information et Modélisation,5,41.4,70,-,YOUSSEF.SEFRI,0.3465
+ASMAA.DRIGHIL,Laboratoire de Traitement de l'Information,4,32.6,37,-,,
+FATNA.BENZOUINE,Laboratoire de Physique de la Matière Condensée,4,32.6,38,-,,
+RACHIDA.MOULTIF,Laboratoire de Physique de la Matière Condensée,4,32.6,56,-,,
+Allal.LABRIKI,"Géosciences, Géomatique et Environnement",4,32.6,71,-,,
+SAIDA.ALIKOUSS,"Géosciences, Géomatique et Environnement",4,32.6,59,-,,
+ABDELKEBIR.KENZ,Laboratoire de Chimie Analytique et Moléculaire,4,32.6,57,-,,
+ABDESLAM.ELBOUARI,Laboratoire de Chimie Physique des Matériaux Appliqués,4,32.6,45,-,,
+FOUAD.ALLOUN,Laboratoire de Chimie Physique des Matériaux Appliqués,4,32.6,35,-,,
+ABDELMOTTALIB.NAHLI,Laboratoire d'Ecologie et d'Environnement,4,32.6,51,-,,
+ILHAM.ZERDANI,Laboratoire d'Ecologie et d'Environnement,4,32.6,281,-,,
+MOHAMED.FARH,Laboratoire d'Ecologie et d'Environnement,4,32.6,59,-,,
+KHADIJA.ACHTAICH,Laboratoire d'Intelligence Artificielle et Systèmes,4,32.6,86,-,TARIK.AHAJJAM,0.3311
+ABDERRAHIM.ELADRAOUI,"Laboratoire d'Analyse, Modélisation et Simulation",4,32.6,41,-,,
+KHALID.ADNAOUI,"Laboratoire d'Analyse, Modélisation et Simulation",4,32.6,55,-,DRISS.BOUGGAR,0.4151
+MOUSSA.BACHRAOUI,"Laboratoire d'Analyse, Modélisation et Simulation",4,32.6,32,-,,
+RACHID.NASSIF,Laboratoire d'Ingénierie et de Matériaux,4,32.6,68,-,,
+TOURIA.LACHHAB,Laboratoire d'Ingénierie et de Matériaux,4,32.6,43,-,,
+ABDERRAHMANE.DAIF,Technologie de l'Information et Modélisation,4,32.6,54,-,NAWAL.SAEL,0.4467
+MOHAMED.GHAZOUANI,Technologie de l'Information et Modélisation,4,32.6,52,-,NAWAL.SAEL,0.4109
+ABDELHAKIM.ALALI,Laboratoire de Traitement de l'Information,3,23.3,58,-,ABDELAZIZ.MARZAK,0.2856
+ELMOSTAFA.TACE,Laboratoire de Traitement de l'Information,3,23.3,68,-,HIND.BOUZOUBAA,0.2786
+MOHAMED.BOUR,Laboratoire de Traitement de l'Information,3,23.3,12,-,,
+YOUSSEF.SEFRI,Laboratoire de Traitement de l'Information,3,23.3,19,-,MOHAMED.RADID,0.4804
+MUSTAPHA.CHAHID,Laboratoire de Physique de la Matière Condensée,3,23.3,29,-,,
+SAIDA.ELMOUTAKI,"Géosciences, Géomatique et Environnement",3,23.3,764,-,,
+ZOUHIR.BAROUDI,"Géosciences, Géomatique et Environnement",3,23.3,36,-,,
+FATIHA.AMEGRISSI,Laboratoire de Chimie Analytique et Moléculaire,3,23.3,26,molecular docking,,
+JAMAL.MOUSLIM,Laboratoire d'Ecologie et d'Environnement,3,23.3,146,-,KAMAL.ABDERRAFI,0.2757
+ABDELHAFID.BASSOU,"Laboratoire d'Analyse, Modélisation et Simulation",3,23.3,30,-,,
+IMANE.ELBERRAI,"Laboratoire d'Analyse, Modélisation et Simulation",3,23.3,22,-,DRISS.BOUGGAR,0.4264
+JAMAL.MOULINE,"Laboratoire d'Analyse, Modélisation et Simulation",3,23.3,37,-,,
+MOHAMED.BERGHOUT,"Laboratoire d'Analyse, Modélisation et Simulation",3,23.3,21,-,,
+MOHAMED.GUESSOUS,"Laboratoire d'Analyse, Modélisation et Simulation",3,23.3,29,-,,
+MBARKA.MOURABIT,Laboratoire d'Ingénierie et de Matériaux,3,23.3,20,-,,
+HIND.BOUZOUBAA,Laboratoire Biologie et Santé,3,23.3,18,-,MOHAMED.RADID,0.5971
+MERYEM.BOUQDAYR,Laboratoire Biologie et Santé,3,23.3,48,-,,
+MOHSSINE.BENTAIB,Technologie de l'Information et Modélisation,3,23.3,23,-,SARA.OUAHABI,0.3497
+OMAR.ZAHOUR,Technologie de l'Information et Modélisation,3,23.3,81,-,,
+YMAN.CHEMLAL,Technologie de l'Information et Modélisation,3,23.3,64,-,SARA.OUAHABI,0.3823
+ASMAE.GUENNOUN,Laboratoire de Traitement de l'Information,2,16.7,10,-,,
+BRAHIM.ELOUARDI,Laboratoire de Physique de la Matière Condensée,2,16.7,11,-,,
+OUAFAE.ELHAITAMY,Laboratoire de Physique de la Matière Condensée,2,16.7,11,-,,
+GHALEM.ZAHOUR,"Géosciences, Géomatique et Environnement",2,16.7,20,-,,
+YOUSRA.MORSLI,"Géosciences, Géomatique et Environnement",2,16.7,34,-,,
+FATNA.EDDAQAQ,Laboratoire de Chimie Analytique et Moléculaire,2,16.7,44,-,,
+Ayoub.BELGHITI,Laboratoire d'Ecologie et d'Environnement,2,16.7,86,-,,
+Rabab.TABITE,Laboratoire d'Ecologie et d'Environnement,2,16.7,16,-,,
+BOUCHRA.AHARMIM,"Laboratoire d'Analyse, Modélisation et Simulation",2,16.7,17,-,,
+KHADIJA.BOUZKOURA,"Laboratoire d'Analyse, Modélisation et Simulation",2,16.7,8,-,,
+SAMIA.BENNANI,"Laboratoire d'Analyse, Modélisation et Simulation",2,16.7,25,-,,
+MERIEM.ERRIFAIY,Laboratoire d'Ingénierie et de Matériaux,2,16.7,21,-,,
+SOUAD.LAHLOU,Laboratoire d'Ingénierie et de Matériaux,2,16.7,11,-,,
+SOUAD.RAHIM,Laboratoire Biologie et Santé,2,16.7,10,-,,
+ABDELHAK.CHAKLI,Laboratoire de Traitement de l'Information,1,12.1,5,-,MOHAMED.RADID,0.4155
+YOUSSEF.ELHAFIDI,Laboratoire de Physique de la Matière Condensée,1,12.1,4,-,,
+SALEM.ELOUARITI,"Géosciences, Géomatique et Environnement",1,12.1,23,-,,
+ASSIA.MOUSLIM,Laboratoire d'Ecologie et d'Environnement,1,12.1,3,-,,
+BOUCHRA.RACHDI,Laboratoire d'Ecologie et d'Environnement,1,12.1,7,-,,
+KELTOUM.ELBOUHMADI,Laboratoire d'Ecologie et d'Environnement,1,12.1,15,-,,
+MOHAMMED.MENGGAD,Laboratoire d'Ecologie et d'Environnement,1,12.1,4,-,,
+YOUSSEF.SEKHARA,Laboratoire d'Intelligence Artificielle et Systèmes,1,12.1,2,-,,
+Malika.IZID,"Laboratoire d'Analyse, Modélisation et Simulation",1,12.1,11,-,,
+SAID.BENKADDOUR,"Laboratoire d'Analyse, Modélisation et Simulation",1,12.1,2,-,,
+AZIZA.ELBAKALI,Laboratoire de Traitement de l'Information,0,0.0,0,-,,
+MOHAMMED.ELKHASMI,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+AMAL.ZAOUCH,Laboratoire d'Intelligence Artificielle et Systèmes,0,0.0,0,-,AHMED.EDDAOUI,0.3618
+AMAL.YALID,Laboratoire de Traitement de l'Information,0,0.0,0,-,,
+ABDELTIF.MORSAD,Laboratoire de Physique de la Matière Condensée,0,0.0,0,-,,
+ABDERRAHIM.AITHSSI,Laboratoire de Physique de la Matière Condensée,0,0.0,0,-,,
+LALLAMALIKA.AADJOUR,"Géosciences, Géomatique et Environnement",0,0.0,0,-,,
+MOHAMED.ELHILALI,"Géosciences, Géomatique et Environnement",0,0.0,0,-,,
+TAOUFIQNAIMA.BACHIRI,"Géosciences, Géomatique et Environnement",0,0.0,0,-,,
+OMAR.AITSIDIAHMED,Laboratoire de Chimie Analytique et Moléculaire,0,0.0,0,-,,
+MOHAMMED.BENNISS,Laboratoire de Chimie Physique des Matériaux Appliqués,0,0.0,0,-,,
+AHMED.ELMOUKHTARI,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+HOUDA.ELHAJOUJI,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+RHIMOU.ELHAMOUMI,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+SANAA.AITHAMOU,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+SOUAD.ELAMRANI,Laboratoire d'Ecologie et d'Environnement,0,0.0,0,-,,
+ELMEHDI.LOTFI,"Laboratoire d'Analyse, Modélisation et Simulation",0,0.0,0,-,,
+MOSTAFA.ELHAFFARI,"Laboratoire d'Analyse, Modélisation et Simulation",0,0.0,0,-,,
+MOUNIR.ELOUARRACHI,"Laboratoire d'Analyse, Modélisation et Simulation",0,0.0,0,-,,
+Laila.ELAARABI,Laboratoire d'Ingénierie et de Matériaux,0,0.0,0,-,,
+ALJHANANN.SALIH,Laboratoire Biologie et Santé,0,0.0,0,-,,
+AMAL.ELHAMSASELYOUBI,Laboratoire Biologie et Santé,0,0.0,0,-,,
+FATIMAZAHRA.KEHAILOU,Laboratoire Biologie et Santé,0,0.0,0,-,,
+HASSANIAHMED.ADLOUNI,Laboratoire Biologie et Santé,0,0.0,0,-,,
+IMANE.ELOUAHABI,Laboratoire Biologie et Santé,0,0.0,0,-,,
+SALIM.AROUSS,Laboratoire Biologie et Santé,0,0.0,0,-,,

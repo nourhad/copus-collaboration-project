@@ -113,13 +113,66 @@ manuellement) :
   learning, détection de fraude, répété sur plusieurs paires → bon candidat de consortium
   multi-labo plutôt que simple paire (voir "Prochaines étapes")
 
+## Étape 6 — Consortiums multi-laboratoires (`scripts/consortium_suggestions.py`)
+
+Clustering thématique (KMeans, k=20) des profils TF-IDF, en ne retenant comme suggestion
+que les clusters mélangeant ≥ 2 laboratoires et ≥ 3 membres (un cluster mono-labo n'est pas
+une suggestion utile : ces chercheurs travaillent probablement déjà ensemble).
+
+**Résultat** : 14 consortiums candidats sur 20 clusters. Exemple : cluster de 32 chercheurs
+sur 3 laboratoires autour de "cloud / IoT / machine learning" (IA & Systèmes, Technologie de
+l'Information, et un 3e labo), densité de collaboration interne encore faible (0.17) →
+marge de collaboration réelle. Sortie : `data/output/consortium_suggestions.csv`.
+
+## Étape 7 — Tableau de Bord des Tendances (`scripts/trends_dashboard_data.py` + `render_dashboard.py`)
+
+- **Volumétrie annuelle** : 1978→2026, croissance nette depuis ~2015.
+- **Sujets émergents** : comparaison de fréquence de termes (titre + mots-clés) entre
+  2019-2022 (1721 pubs) et 2023-2026 (2344 pubs), seuil min. 8 occurrences récentes. Top
+  sujets : "molecular docking" (×27.7), "ADME"/"virtual screening" (chimie/pharmaco
+  computationnelle), "federated learning", "hydrogen storage".
+- **Réseau de collaboration** : export nodes/edges (163 chercheurs connectés, 352
+  collaborations), coloré par laboratoire (top 7 + "Autres" pour rester dans la palette
+  catégorielle à 8 emplacements du skill dataviz).
+- Dashboard HTML autonome généré et publié en Artifact (stat tiles, courbe annuelle, barres
+  des sujets émergents, réseau force-directed sur canvas, vues tables en repli
+  accessibilité, thèmes clair/sombre).
+
+## Étape 8 — Conseiller en Stratégie (`scripts/strategy_advisor.py`)
+
+**Limite assumée** : pas de recommandation de revues à fort impact (nécessiterait les
+métriques CiteScore/SJR via la Scopus Serial Title API, non collectées dans ce pipeline —
+à cadrer séparément si prioritaire).
+
+Ce qui est couvert, à partir des données déjà collectées :
+- **Constat testé sur les données** (pas supposé) : la co-publication entre ≥ 2 chercheurs
+  du recensement n'est PAS associée à plus de citations sur ce corpus (15.7 citations
+  moyennes en solo vs 11.7 en co-publication interne) — résultat contre-intuitif à
+  communiquer tel quel plutôt que de l'écarter.
+- **Sujets porteurs** : intersection sujets émergents × bien cités (ex. "hydrogen storage"
+  ×17 croissance, 23.4 citations moyennes) → `data/output/sujets_porteurs.csv`.
+- **Par chercheur** : percentile h-index dans le recensement, sujets porteurs qui recoupent
+  son propre profil TF-IDF, meilleur partenaire de collaboration suggéré (repris de
+  l'étape 5) → `data/output/strategy_recommendations.csv`.
+
+## Étape 9 — Assistant de Recherche Sémantique (`scripts/semantic_search.py`)
+
+Architecture hybride décidée avec l'utilisateur : BM25 (`rank_bm25`) pour la présélection
+lexicale (top 30), puis reranking sémantique par un LLM (Claude, Anthropic Messages API en
+appel HTTP direct, pas de SDK) sur ces 30 candidats, avec justification courte par résultat.
+
+Sans `ANTHROPIC_API_KEY` définie, le script bascule automatiquement sur les résultats BM25
+bruts (fonctionnel, testé : requête "hydrogen storage materials" → résultats pertinents et
+correctement classés). Le reranking LLM n'a pas été testé en conditions réelles faute de clé
+API disponible dans cette session — à valider quand une clé sera fournie.
+
 ## Prochaines étapes (non commencées)
 
-- Regrouper les recommandations pairwise répétées en suggestions de **consortiums**
-  multi-laboratoires (ex. clustering des profils TF-IDF, ou détection de cliques dans le
-  graphe de similarité au-delà d'un seuil).
-- Exposer ces résultats via une interface simple (dashboard) plutôt que des CSV bruts.
-- Cadrer les 3 autres cas d'usage (tendances, stratégie éditoriale, assistant sémantique).
+- Tester le reranking LLM en conditions réelles (`ANTHROPIC_API_KEY`).
+- Collecter les métriques de revues (Serial Title API) pour compléter le Conseiller en
+  Stratégie avec des recommandations de revues à fort impact.
+- Interface web unifiée regroupant les 4 briques (aujourd'hui : scripts CLI + CSV + un
+  dashboard HTML statique) plutôt que des exports séparés.
 
 ## Décisions en attente / pour discussion avec l'utilisateur
 

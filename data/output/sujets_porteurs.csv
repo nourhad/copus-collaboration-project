@@ -1,0 +1,31 @@
+terme,croissance,citations_moyennes,n_pubs
+docking molecular,27.67,14.5,2
+hydrogen storage,17.06,23.4,23
+adme,21.33,14.4,174
+virtual screening,20.9,12.0,38
+quantum machine,10.67,19.0,22
+cannabis,14.08,13.5,19
+admet,11.83,16.0,137
+tox,13.65,12.5,101
+euphorbia,9.39,18.4,9
+principles,9.81,16.5,22
+glucosidase,11.95,12.3,18
+molecular docking,10.27,13.5,248
+lung cancer,11.95,11.1,16
+lung,11.95,11.0,18
+mm,14.51,8.7,430
+fitness,11.52,8.6,14
+screening,10.25,9.0,62
+google,9.39,9.8,15
+federated,13.65,5.0,18
+fine,11.52,6.0,45
+federated learning,12.8,5.0,18
+adversarial,10.67,4.9,11
+converter,10.67,4.4,25
+cannabis sativa,9.39,2.7,12
+tuning,10.67,0.9,16
+adme tox,13.65,0,0
+admet molecular,11.24,0,0
+docking admet,10.67,0,0
+fine tuning,10.67,0.0,4
+qsar admet,10.67,0,0
