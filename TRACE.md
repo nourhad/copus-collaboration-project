@@ -59,7 +59,7 @@ dans `profiles_names.json`, termes les plus représentatifs par chercheur dans
 domaine de l'équipe déclarée (ex. ABDELAZIZ.MARZAK → "iot", "internet things", cohérent
 avec son équipe "Système intelligents et IOT").
 
-## Étape 4 — Co-auteurs par publication (`scripts/fetch_coauthors.py`) — EN COURS
+## Étape 4 — Co-auteurs par publication (`scripts/fetch_coauthors.py`)
 
 Nécessaire pour construire le graphe des collaborations *existantes* entre les 215
 chercheurs (prérequis du moteur de recommandation : ne pas suggérer une collaboration qui
@@ -84,20 +84,42 @@ liste d'auteurs), et ajout d'un log `[warn]` pour tout statut HTTP inattendu afi
 échec de ce type soit visible immédiatement. Le fichier vide a été supprimé et le run relancé
 depuis zéro avec la requête corrigée.
 
-**Statut au moment de cette trace** : run corrigé relancé, en cours en arrière-plan
-(`scripts/fetch_coauthors.py`, run depuis `scopus-collaboration-project/`).
+**Résultat run corrigé** : 4315/4315 publications avec liste d'auteurs correctement peuplée
+(vérifié : 0 entrée vide, contre 4315/4315 vides dans le run buggé) →
+`data/output/coauthors_by_pub.json`.
+
+## Étape 5 — Graphe de collaboration + recommandations (`scripts/collaboration_recommendations.py`)
+
+Graphe construit en ne retenant, pour chaque publication, que les co-auteurs dont le
+`authid` Scopus correspond à un `author_id` connu parmi les 215 chercheurs (évite tout
+matching approximatif par nom).
+
+**Résultat** :
+- **352 collaborations existantes** détectées entre chercheurs du recensement
+  (`data/output/collaboration_existing_edges.csv`, pondérées par nb de publications
+  communes)
+- **52 chercheurs isolés** (aucune co-publication connue avec un autre chercheur du
+  recensement)
+- **200 recommandations** de collaboration inter-laboratoires générées par similarité
+  cosinus des profils TF-IDF, en excluant les paires déjà connectées dans le graphe
+  (`data/output/collaboration_recommendations.csv`)
+
+Exemples de recommandations en tête de classement (cohérence thématique vérifiée
+manuellement) :
+- ABDESLAM.ELASSYRY (Ingénierie et Matériaux) ↔ MOHAMMED.BELGHITI (Chimie Physique des
+  Matériaux Appliqués) — termes communs : inhibition de corrosion, DFT, adsorption
+- NAWAL.SAEL / FAOUZIA.BENABBOU / MOHAMED.AZZOUAZI / SOUFIANE.ARDCHIR (IA & Systèmes /
+  Technologie de l'Information) — cluster thématique autour de sentiment analysis, machine
+  learning, détection de fraude, répété sur plusieurs paires → bon candidat de consortium
+  multi-labo plutôt que simple paire (voir "Prochaines étapes")
 
 ## Prochaines étapes (non commencées)
 
-- Construire le graphe de collaborations existantes (`networkx`) à partir de
-  `coauthors_by_pub.json`, en ne retenant que les co-auteurs identifiables parmi les 215
-  chercheurs du recensement.
-- Calculer la similarité (cosinus) entre profils TF-IDF pour chaque paire de chercheurs de
-  laboratoires différents.
-- Générer des recommandations de collaboration (paires et consortiums multi-laboratoires)
-  en excluant les paires déjà connectées dans le graphe existant.
-- Produire un export CSV exploitable des recommandations, avec justification (termes
-  partagés, écart de h-index, etc.).
+- Regrouper les recommandations pairwise répétées en suggestions de **consortiums**
+  multi-laboratoires (ex. clustering des profils TF-IDF, ou détection de cliques dans le
+  graphe de similarité au-delà d'un seuil).
+- Exposer ces résultats via une interface simple (dashboard) plutôt que des CSV bruts.
+- Cadrer les 3 autres cas d'usage (tendances, stratégie éditoriale, assistant sémantique).
 
 ## Décisions en attente / pour discussion avec l'utilisateur
 
