@@ -66,15 +66,26 @@ chercheurs (prérequis du moteur de recommandation : ne pas suggérer une collab
 existe déjà). Un appel Scopus Search par publication unique (~4 300 publications non
 dédupliquées au sein du dataset final), champ `author`.
 
-**Incident** : premier run a planté après ~750/4315 requêtes
+**Incident 1** : premier run a planté après ~750/4315 requêtes
 (`urllib3.exceptions.ReadTimeoutError` non intercepté). Le script sauvegardait déjà une
 checkpoint toutes les 50 publications (`data/output/coauthors_by_pub.json`), donc pas de
 perte de travail. Corrigé : `get_coauthors()` intercepte désormais toute
 `requests.exceptions.RequestException` et retente (backoff progressif), checkpoint resserré
 à toutes les 25 publications.
 
-**Statut au moment de cette trace** : run relancé avec reprise sur checkpoint, toujours en
-cours en arrière-plan.
+**Incident 2 (critique, silencieux)** : le run relancé s'est terminé "avec succès"
+(4315/4315) mais **toutes les entrées étaient vides** — aucune erreur visible dans les logs.
+Cause : la requête `query=f"SCOPUS_ID({raw_id})"` n'est pas une syntaxe valide de l'API
+Scopus Search (retourne HTTP 400 `INVALID_INPUT`), et le code traitait tout statut hors
+200/429/401 comme "pas de résultat" (`return []`) sans logguer l'erreur — d'où l'échec
+totalement silencieux. Diagnostiqué en testant la requête isolément avec `curl`-équivalent
+Python. Corrigé : format `EID(2-s2.0-{raw_id})` (vérifié manuellement, retourne bien la
+liste d'auteurs), et ajout d'un log `[warn]` pour tout statut HTTP inattendu afin qu'un futur
+échec de ce type soit visible immédiatement. Le fichier vide a été supprimé et le run relancé
+depuis zéro avec la requête corrigée.
+
+**Statut au moment de cette trace** : run corrigé relancé, en cours en arrière-plan
+(`scripts/fetch_coauthors.py`, run depuis `scopus-collaboration-project/`).
 
 ## Prochaines étapes (non commencées)
 

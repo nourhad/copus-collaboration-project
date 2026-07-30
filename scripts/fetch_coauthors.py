@@ -32,7 +32,9 @@ def build_headers():
 
 def get_coauthors(raw_id: str, headers: dict, retries: int = 5, backoff: float = 2.0):
     url = f"{BASE_URL}/search/scopus"
-    params = {"query": f"SCOPUS_ID({raw_id})", "field": "author"}
+    # NB: "SCOPUS_ID(...)" n'est pas un champ de requete valide (400 INVALID_INPUT).
+    # Le format correct pour cibler un document precis par son identifiant Scopus est EID.
+    params = {"query": f"EID(2-s2.0-{raw_id})", "field": "author"}
     for attempt in range(1, retries + 1):
         try:
             resp = SESSION.get(url, params=params, headers=headers, timeout=30)
@@ -57,6 +59,7 @@ def get_coauthors(raw_id: str, headers: dict, retries: int = 5, backoff: float =
             continue
         if resp.status_code == 401:
             sys.exit("ERREUR 401 (auth).")
+        print(f"  [warn] {resp.status_code} sur scopus_id={raw_id}: {resp.text[:150]}")
         return []
     return []
 
