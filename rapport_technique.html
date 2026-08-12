@@ -1,0 +1,389 @@
+<title>Rapport technique — Scopus Collaboration Project</title>
+<style>
+  :root{
+    --paper:#f6f5f1; --paper-raised:#ffffff; --ink:#20242b; --ink-soft:#4b5160;
+    --line:#dcd9d0; --accent:#8a5a2b; --accent-ink:#5c3a1a; --accent-wash:#f1e4d3;
+    --ok:#2f6f4f; --ok-wash:#e3efe6; --warn:#a3671b; --warn-wash:#f7ecd9;
+    --void:#8a3b32; --void-wash:#f6e6e2; --mono-wash:#eeece3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#181a1e; --paper-raised:#212328; --ink:#e8e6df; --ink-soft:#a7a99f;
+      --line:#35373c; --accent:#d0975a; --accent-ink:#e8c298; --accent-wash:#332a1e;
+      --ok:#7fbf9a; --ok-wash:#1e2c24; --warn:#d9a75c; --warn-wash:#332a17;
+      --void:#d98d80; --void-wash:#332120; --mono-wash:#232529;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#181a1e; --paper-raised:#212328; --ink:#e8e6df; --ink-soft:#a7a99f;
+    --line:#35373c; --accent:#d0975a; --accent-ink:#e8c298; --accent-wash:#332a1e;
+    --ok:#7fbf9a; --ok-wash:#1e2c24; --warn:#d9a75c; --warn-wash:#332a17;
+    --void:#d98d80; --void-wash:#332120; --mono-wash:#232529;
+  }
+  :root[data-theme="light"]{
+    --paper:#f6f5f1; --paper-raised:#ffffff; --ink:#20242b; --ink-soft:#4b5160;
+    --line:#dcd9d0; --accent:#8a5a2b; --accent-ink:#5c3a1a; --accent-wash:#f1e4d3;
+    --ok:#2f6f4f; --ok-wash:#e3efe6; --warn:#a3671b; --warn-wash:#f7ecd9;
+    --void:#8a3b32; --void-wash:#f6e6e2; --mono-wash:#eeece3;
+  }
+
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; line-height:1.6; }
+  .sheet{ max-width:860px; margin:0 auto; padding:56px 40px 90px; }
+  .role-desc, p, li, td{ font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .mono{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, Menlo, monospace; }
+
+  header.title-block{ border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:36px; }
+  .eyebrow{ font-family: -apple-system, "Segoe UI", sans-serif; text-transform:uppercase;
+    letter-spacing:.12em; font-size:11.5px; color:var(--accent-ink); font-weight:600; margin-bottom:10px; }
+  h1{ font-size:33px; margin:0 0 8px; text-wrap:balance; letter-spacing:-.01em; }
+  .subtitle{ font-family: -apple-system, "Segoe UI", sans-serif; color:var(--ink-soft); font-size:15px; margin:0 0 16px; }
+  .meta-row{ display:flex; gap:22px; flex-wrap:wrap; font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size:12.5px; color:var(--ink-soft); }
+  .meta-row b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:20px; margin:46px 0 6px; padding-bottom:8px; border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; gap:10px; }
+  h2 .num{ font-family: ui-monospace, monospace; color:var(--accent-ink); font-size:15px; font-weight:600; }
+  h3{ font-size:15.5px; margin:24px 0 8px; color:var(--ink);
+    font-family: -apple-system, "Segoe UI", sans-serif; font-weight:700; }
+  p{ margin:10px 0; font-size:14.8px; color:var(--ink); max-width:66ch;}
+  ul, ol{ margin:10px 0; padding-left:22px; font-size:14.8px; }
+  li{ margin:5px 0; }
+  strong{ color:var(--ink); }
+  .lede{ font-size:16.5px; color:var(--ink-soft); max-width:62ch; }
+
+  .pill{ display:inline-flex; align-items:center; gap:5px; font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size:11px; font-weight:700; letter-spacing:.03em; padding:2px 9px; border-radius:100px; white-space:nowrap; }
+  .pill.ok{ background:var(--ok-wash); color:var(--ok); }
+  .pill.warn{ background:var(--warn-wash); color:var(--warn); }
+  .pill.void{ background:var(--void-wash); color:var(--void); }
+  .pill::before{ content:"●"; font-size:8px; }
+
+  .stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:18px 0; }
+  .stat{ background:var(--paper-raised); padding:14px 16px; }
+  .stat .n{ font-family: ui-monospace, monospace; font-size:22px; font-weight:700; color:var(--accent-ink);
+    font-variant-numeric: tabular-nums; }
+  .stat .l{ font-family: -apple-system, "Segoe UI", sans-serif; font-size:11px; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+  .arch{ display:flex; flex-direction:column; gap:0; margin:18px 0 8px; border:1px solid var(--line);
+    border-radius:6px; overflow:hidden; background:var(--paper-raised); }
+  .arch-row{ display:grid; grid-template-columns: 190px 1fr; border-top:1px solid var(--line); }
+  .arch-row:first-child{ border-top:none; }
+  .arch-layer{ padding:14px 16px; background:var(--mono-wash); font-family: -apple-system, "Segoe UI", sans-serif;
+    font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+    display:flex; align-items:center; border-right:1px solid var(--line); }
+  .arch-mods{ padding:14px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .mod-chip{ font-family: ui-monospace, monospace; font-size:12.5px; padding:4px 9px; border-radius:5px;
+    background:var(--accent-wash); color:var(--accent-ink); border:1px solid var(--line); }
+  .mod-chip.broken{ background:var(--void-wash); color:var(--void); border-style:dashed; }
+  .mod-chip.empty{ background:transparent; color:var(--ink-soft); border-style:dashed; }
+
+  .tree{ background:var(--paper-raised); border:1px solid var(--line); border-radius:6px;
+    padding:16px 18px; font-size:12.6px; overflow-x:auto; margin:16px 0; }
+  .tree div{ white-space:pre; line-height:1.65; }
+  .tree .f{ color: var(--ink-soft); }
+  .tree .ok-txt{ color: var(--ok); }
+  .tree .void-txt{ color: var(--void); }
+
+  table{ width:100%; border-collapse:collapse; margin:16px 0 8px; font-size:13.3px;
+    font-family: -apple-system, "Segoe UI", sans-serif; }
+  th{ text-align:left; font-size:10.8px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+    padding:8px 10px; border-bottom:2px solid var(--ink); }
+  td{ padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.file{ font-family: ui-monospace, monospace; font-size:12.3px; white-space:nowrap; color:var(--ink); }
+  .tbl-wrap{ overflow-x:auto; }
+
+  pre{ background: var(--mono-wash); border:1px solid var(--line); border-radius:6px; padding:14px 16px;
+    overflow-x:auto; font-size:12.5px; line-height:1.55; margin:12px 0; }
+  code{ font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  :not(pre) > code{ background:var(--mono-wash); padding:1px 5px; border-radius:4px; font-size:.9em; }
+
+  .callout{ border-left:3px solid var(--warn); background:var(--warn-wash); padding:12px 16px;
+    border-radius:0 6px 6px 0; margin:16px 0; font-family: -apple-system, "Segoe UI", sans-serif; font-size:13.6px; }
+  .callout b{ color: var(--warn); }
+  .callout.void{ border-color:var(--void); background:var(--void-wash); }
+  .callout.void b{ color:var(--void); }
+  .callout.ok{ border-color:var(--ok); background:var(--ok-wash); }
+  .callout.ok b{ color:var(--ok); }
+
+  .steps{ counter-reset:step; list-style:none; padding-left:0; }
+  .steps li{ counter-increment:step; position:relative; padding-left:34px; margin:14px 0; }
+  .steps li::before{ content: counter(step); position:absolute; left:0; top:1px; width:22px; height:22px;
+    border-radius:5px; background:var(--accent-wash); color:var(--accent-ink); font-family: ui-monospace, monospace;
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+  .timeline{ border-left:2px solid var(--line); margin:16px 0 16px 6px; padding-left:20px; }
+  .tl-item{ margin:0 0 20px; position:relative; }
+  .tl-item::before{ content:""; position:absolute; left:-25px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:var(--accent); }
+  .tl-item h4{ margin:0 0 4px; font-family: -apple-system, "Segoe UI", sans-serif; font-size:13.6px; font-weight:700; }
+  .tl-item p{ margin:0; font-size:13.6px; }
+
+  footer{ margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+    font-family: -apple-system, "Segoe UI", sans-serif; font-size:11.5px; color:var(--ink-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  @media print{
+    body{ background:#fff; } .sheet{ padding:0; max-width:100%; }
+    h2{ break-after:avoid; } pre, table, .arch, .tree, .timeline{ break-inside:avoid; }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="title-block">
+    <div class="eyebrow">Rapport technique &middot; État d'avancement réel</div>
+    <h1>Scopus Collaboration Project</h1>
+    <p class="subtitle">Pipeline bibliométrique (API Scopus/Elsevier) pour la suggestion de collaborations inter-laboratoires entre 215 enseignants-chercheurs, et couche chatbot RAG en cours de développement.</p>
+    <div class="meta-row">
+      <span><b>Répertoire</b> ~/scopus-collaboration-project</span>
+      <span><b>Langage</b> Python</span>
+      <span><b>Date du rapport</b> 31 juillet 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span> Objectif et portée</h2>
+    <p class="lede">Construire un dataset bibliométrique Scopus pour les 215 enseignants-chercheurs recensés dans <code>data/input/membrecoco.json</code>, puis l'exploiter pour quatre cas d'usage : tableau de bord de tendances, moteur de recommandation de collaborations, conseiller stratégique, et assistant de recherche sémantique. Une cinquième brique — un chatbot conversationnel avec recherche par embeddings — a été démarrée en parallèle pour rendre l'ensemble interrogeable en langage naturel.</p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n">215</div><div class="l">Chercheurs couverts</div></div>
+      <div class="stat"><div class="n">5 731</div><div class="l">Publications</div></div>
+      <div class="stat"><div class="n">352</div><div class="l">Collaborations existantes</div></div>
+      <div class="stat"><div class="n">200</div><div class="l">Recommandations générées</div></div>
+      <div class="stat"><div class="n">14</div><div class="l">Consortiums candidats</div></div>
+    </div>
+    <p style="font-size:12px; color:var(--ink-soft);">Chiffres extraits de <code>TRACE.md</code> et vérifiés sur les fichiers de sortie (<code>data/output/*.csv</code>).</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Deux couches très différentes dans ce projet</h2>
+    <p>Le dépôt contient en réalité deux sous-projets à des stades de maturité opposés — c'est le point le plus important à comprendre avant de lire le reste du rapport :</p>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-layer">Pipeline CLI<br><span style="font-weight:400; text-transform:none; font-size:11px;">(scripts/)</span></div>
+        <div class="arch-mods">
+          <span class="pill ok">mature, testé, résultats vérifiés</span>
+          9 scripts, exécutés avec succès sur les 215 chercheurs, incidents rencontrés et corrigés (voir §4).
+        </div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-layer">Couche RAG / chatbot<br><span style="font-weight:400; text-transform:none; font-size:11px;">(app_proto.py, api_app.py, db_service.py...)</span></div>
+        <div class="arch-mods">
+          <span class="pill void">en développement, cassée actuellement</span>
+          Ajoutée par-dessus le pipeline dans une session de travail récente, encore instable (voir §5 — bug bloquant identifié).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Arborescence et rôle de chaque fichier</h2>
+    <div class="tree mono">
+<div>scopus-collaboration-project/</div>
+<div class="f">├── README.md, TRACE.md          <span class="ok-txt">documentation à jour, TRACE.md = journal détaillé</span></div>
+<div class="f">├── requirements.txt              <span class="void-txt">incomplet — ne liste pas fastapi/streamlit/sqlalchemy/sentence-transformers</span></div>
+<div>├── data/input/membrecoco.json    <span class="f">recensement source (215 chercheurs)</span></div>
+<div>├── data/output/                  <span class="f">tous les résultats générés par le pipeline (voir §4)</span></div>
+<div>├── scripts/</div>
+<div class="f">│   ├── build_scopus_dataset.py   <span class="ok-txt">collecte Scopus (auteur → métriques → publications → résumés)</span></div>
+<div class="f">│   ├── merge_missing.py, merge_final.py <span class="ok-txt">rattrapage ponctuel des chercheurs non trouvés au 1er run</span></div>
+<div class="f">│   ├── qc_dataset.py              <span class="ok-txt">contrôle qualité (détection d'homonymies)</span></div>
+<div class="f">│   ├── build_expertise_profiles.py<span class="ok-txt">profils TF-IDF par chercheur</span></div>
+<div class="f">│   ├── fetch_coauthors.py         <span class="ok-txt">co-auteurs par publication (checkpoints, reprise sur erreur)</span></div>
+<div class="f">│   ├── collaboration_recommendations.py <span class="ok-txt">graphe existant + recommandations inter-labo</span></div>
+<div class="f">│   ├── consortium_suggestions.py  <span class="ok-txt">clustering KMeans → consortiums multi-labo</span></div>
+<div class="f">│   ├── trends_dashboard_data.py + render_dashboard.py <span class="ok-txt">données + dashboard.html autonome</span></div>
+<div class="f">│   ├── strategy_advisor.py        <span class="ok-txt">constats testés + sujets porteurs + reco par chercheur</span></div>
+<div class="f">│   └── semantic_search.py         <span class="ok-txt">BM25 + reranking LLM optionnel (fonctionne sans clé LLM)</span></div>
+<div>├── dashboard.html                <span class="f">généré, 72 Ko, autonome (stat tiles, courbes, réseau)</span></div>
+<div>│</div>
+<div class="f">├── app_proto.py                  <span class="ok-txt">compile — interface Streamlit (chat)</span></div>
+<div class="f">├── api_app.py                     <span class="void-txt">NE COMPILE PAS — IndentationError ligne 68, voir §5</span></div>
+<div class="f">├── models.py                      <span class="ok-txt">compile — schéma SQLAlchemy (researchers, skills, publications)</span></div>
+<div class="f">├── migrate.py                     <span class="ok-txt">compile — migration JSON → SQLite (215 chercheurs migrés)</span></div>
+<div class="f">├── db_service.py                  <span class="ok-txt">compile — recherche par similarité cosinus sur embeddings</span></div>
+<div class="f">├── generate_embeddings.py         <span class="ok-txt">compile — génère les embeddings (sentence-transformers)</span></div>
+<div class="f">└── scopus_data.db                 <span class="f">base SQLite générée, 2.7 Mo</span></div>
+    </div>
+
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Fichier</th><th>Statut</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td class="file">scripts/build_scopus_dataset.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Chaîne Author Search → Author Retrieval → Scopus Search → Abstract Retrieval pour chaque chercheur. Idempotent, reprenable. Deux incidents corrigés (valeurs <code>null</code> non protégées, chercheurs non trouvés silencieusement exclus) — voir §4.</td></tr>
+        <tr><td class="file">scripts/qc_dataset.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Compare le nombre de publications récupérées au <code>document_count</code> Scopus déclaré, détecte les <code>author_id</code> partagés entre plusieurs chercheurs (homonymies). 0 anomalie sur 192 chercheurs identifiés.</td></tr>
+        <tr><td class="file">scripts/build_expertise_profiles.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Vectorisation TF-IDF (uni+bigrammes, stop-words FR/EN) du texte agrégé par chercheur. Sortie : matrice 215×20000 (<code>.npz</code>) + termes représentatifs par chercheur.</td></tr>
+        <tr><td class="file">scripts/fetch_coauthors.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Résout la liste d'auteurs de chaque publication (~4 300 requêtes) pour construire le graphe de collaborations existantes. Checkpoints toutes les 25 publications, retry avec backoff.</td></tr>
+        <tr><td class="file">scripts/collaboration_recommendations.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Construit le graphe de collaborations existantes (352 arêtes) puis génère 200 recommandations par similarité cosinus des profils TF-IDF, en excluant les paires déjà connectées.</td></tr>
+        <tr><td class="file">scripts/consortium_suggestions.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Clustering KMeans (k=20) des profils, ne retient que les clusters mélangeant ≥2 laboratoires et ≥3 membres. 14 consortiums candidats produits.</td></tr>
+        <tr><td class="file">scripts/trends_dashboard_data.py<br>scripts/render_dashboard.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Volumétrie annuelle (1978→2026), sujets émergents (comparaison 2019-22 vs 2023-26), réseau de collaboration (163 nœuds connectés). Génère <code>dashboard.html</code>, autonome, thèmes clair/sombre.</td></tr>
+        <tr><td class="file">scripts/strategy_advisor.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Constats data-driven (ex. la co-publication interne n'améliore PAS les citations sur ce corpus — 15.7 vs 11.7), sujets porteurs, recommandations par chercheur. Limite assumée : pas de métriques de revues (CiteScore/SJR non collectées).</td></tr>
+        <tr><td class="file">scripts/semantic_search.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">BM25 pour présélectionner 30 candidats, puis reranking optionnel par LLM (Claude, appel HTTP direct) si <code>ANTHROPIC_API_KEY</code> est définie. Fonctionne en mode BM25 seul, reranking LLM jamais testé en conditions réelles faute de clé.</td></tr>
+        <tr><td class="file">app_proto.py</td><td><span class="pill ok">compile</span></td><td class="role-desc">Interface Streamlit type chat, historique de session, envoie la question + 4 derniers échanges de contexte à l'API. <strong>Lit des champs (<code>item['researcher']</code>, <code>item.get('top_terms')</code>) que l'API ne renvoie plus</strong> — voir §5.</td></tr>
+        <tr><td class="file">api_app.py</td><td><span class="pill void">cassé</span></td><td class="role-desc">Backend FastAPI, endpoint <code>POST /search</code>. Code mort laissé après une édition incomplète (un second <code>return</code> et une parenthèse orpheline après le premier <code>return</code>) → <code>IndentationError</code> au chargement du module. L'API ne démarre pas en l'état.</td></tr>
+        <tr><td class="file">models.py</td><td><span class="pill ok">compile</span></td><td class="role-desc">Schéma SQLAlchemy : <code>Researcher</code> (avec embedding sérialisé en JSON), <code>Skill</code>, <code>Publication</code>, table d'association <code>researcher_skills</code>. Base SQLite locale (<code>scopus_data.db</code>).</td></tr>
+        <tr><td class="file">migrate.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Recrée les tables et migre <code>researcher_profiles.json</code> vers SQLite. 215 chercheurs + compétences migrés avec succès.</td></tr>
+        <tr><td class="file">generate_embeddings.py</td><td><span class="pill ok">testé</span></td><td class="role-desc">Encode chaque profil chercheur (nom + labo + équipe + établissement + top compétences) avec <code>sentence-transformers/distiluse-base-multilingual-cased-v2</code> (512 dim) et stocke le vecteur en base.</td></tr>
+        <tr><td class="file">db_service.py</td><td><span class="pill ok">compile</span></td><td class="role-desc"><code>search_by_similarity()</code> encode la requête et calcule la similarité cosinus contre tous les chercheurs. Fonctions annexes : recherche par compétence exacte, recherche texte brut, listes complètes.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Chronologie du pipeline CLI (mature, testé)</h2>
+    <p>Reconstituée depuis <code>TRACE.md</code> — chaque étape a été exécutée réellement, avec ses incidents et corrections.</p>
+    <div class="timeline">
+      <div class="tl-item"><h4>1 — Collecte Scopus</h4><p>2 incidents corrigés (valeurs <code>null</code> non protégées ; chercheurs non trouvés silencieusement exclus). Résultat final : 5 731 lignes, 215/215 chercheurs couverts.</p></div>
+      <div class="tl-item"><h4>2 — Contrôle qualité</h4><p>0 anomalie d'homonymie détectée sur 192 chercheurs identifiés sur Scopus.</p></div>
+      <div class="tl-item"><h4>3 — Profils d'expertise (TF-IDF)</h4><p>Matrice 215×20000, vérification manuelle : cohérence entre top-termes et équipe déclarée.</p></div>
+      <div class="tl-item"><h4>4 — Co-auteurs par publication</h4><p>2 incidents : timeout réseau non intercepté (corrigé, retry+backoff) puis <strong>échec silencieux critique</strong> (requête <code>SCOPUS_ID(...)</code> invalide → HTTP 400 traité comme "pas de résultat", 4315/4315 entrées vides sans aucune erreur visible). Diagnostiqué et corrigé (format <code>EID(2-s2.0-...)</code>).</p></div>
+      <div class="tl-item"><h4>5 — Graphe de collaboration + recommandations</h4><p>352 collaborations existantes, 52 chercheurs isolés, 200 recommandations générées et vérifiées manuellement pour cohérence thématique.</p></div>
+      <div class="tl-item"><h4>6 — Consortiums multi-laboratoires</h4><p>14 consortiums candidats sur 20 clusters KMeans.</p></div>
+      <div class="tl-item"><h4>7 — Tableau de bord</h4><p><code>dashboard.html</code> généré et publié : volumétrie, sujets émergents, réseau force-directed, thèmes clair/sombre.</p></div>
+      <div class="tl-item"><h4>8 — Conseiller stratégique</h4><p>Constat contre-intuitif assumé (co-publication interne ≠ plus de citations sur ce corpus). Limite explicite : pas de données de revues.</p></div>
+      <div class="tl-item"><h4>9 — Recherche sémantique</h4><p>BM25 fonctionnel et testé. Reranking LLM jamais validé en conditions réelles (pas de clé Anthropic disponible pendant la session).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Couche RAG / chatbot — bug bloquant identifié</h2>
+    <p>Cette couche a été ajoutée par-dessus le pipeline mature dans une session de travail ultérieure (Streamlit → FastAPI → SQLite → embeddings). L'historique de conversation montre plusieurs itérations réussies (recherche simple, puis scorée, puis conversationnelle avec historique), mais la dernière modification — le branchement de <code>api_app.py</code> sur <code>search_by_similarity()</code> — a laissé le fichier dans un état non fonctionnel.</p>
+
+    <div class="callout void">
+      <b>Bug confirmé —</b> <code>python -m py_compile api_app.py</code> échoue avec <code>IndentationError: unexpected indent (api_app.py, line 68)</code>. Le fichier contient du code mort après le <code>return</code> légitime (lignes 67-71 : une parenthèse orpheline, puis un second bloc <code>matches.sort()</code>/<code>return</code> qui référence une variable <code>matches</code> qui n'existe plus dans cette version). <strong>L'API FastAPI ne peut pas démarrer dans l'état actuel du fichier.</strong>
+    </div>
+
+    <pre><code>@app.post("/search", response_model=SearchResponse)
+def search(req: QueryRequest):
+    ...
+    return SearchResponse(question=req.question.strip(), results=matches)
+        )                                    &lt;&lt;&lt; parenthèse orpheline, code mort ci-dessous
+
+    matches.sort(key=lambda item: item.score, reverse=True)   &lt;&lt;&lt; 'matches' n'existe plus ici
+    return SearchResponse(question=req.question, results=matches[:10])</code></pre>
+
+    <div class="callout void">
+      <b>Second bug (silencieux, une fois le premier corrigé) —</b> <code>app_proto.py</code> lignes 40-42 lit <code>item['researcher']</code> et <code>item.get('top_terms', [])</code>, mais le modèle <code>SearchResult</code> de l'API renvoie désormais <code>name</code> et <code>skills</code>. Une fois l'API démarrée, le chat lèvera un <code>KeyError: 'researcher'</code> à la première réponse contenant des résultats.
+    </div>
+
+    <p><strong>Autres écarts relevés :</strong> <code>requirements.txt</code> ne liste ni <code>fastapi</code>, ni <code>streamlit</code>, ni <code>uvicorn</code>, ni <code>sqlalchemy</code>, ni <code>sentence-transformers</code> — seules les dépendances du pipeline CLI d'origine y figurent. Un clonage propre du dépôt suivi de <code>pip install -r requirements.txt</code> ne suffira pas à faire tourner la couche chatbot.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Ce qui reste à faire</h2>
+    <ol>
+      <li><strong>Corriger <code>api_app.py</code></strong> — supprimer le code mort après le premier <code>return</code> (lignes 67-71).</li>
+      <li><strong>Corriger <code>app_proto.py</code></strong> — aligner <code>item['researcher']</code>/<code>item.get('top_terms')</code> sur les champs réels <code>name</code>/<code>skills</code> renvoyés par l'API.</li>
+      <li><strong>Compléter <code>requirements.txt</code></strong> avec <code>fastapi</code>, <code>uvicorn</code>, <code>streamlit</code>, <code>sqlalchemy</code>, <code>sentence-transformers</code>.</li>
+      <li><strong>Tester le chatbot de bout en bout</strong> une fois ces corrections faites — n'a jamais fonctionné entièrement dans l'historique de session disponible.</li>
+      <li><strong>Reranking LLM de la recherche sémantique</strong> (<code>scripts/semantic_search.py</code>) — à valider avec une vraie <code>ANTHROPIC_API_KEY</code>.</li>
+      <li><strong>Métriques de revues</strong> (CiteScore/SJR via Scopus Serial Title API) — nécessaires pour compléter le conseiller stratégique, non collectées à ce stade.</li>
+      <li><strong>Interface unifiée</strong> — aujourd'hui le pipeline CLI produit des exports séparés (CSV, JSON, dashboard HTML statique) ; regrouper les 4 cas d'usage dans une seule interface reste à faire (le chatbot RAG est une tentative dans cette direction, encore instable).</li>
+      <li><strong>Décision à prendre</strong> — SQLite a été choisi comme solution de repli car PostgreSQL n'était pas installé sur la machine ; à confirmer si une migration vers PostgreSQL reste souhaitée pour la suite.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> Comment faire tourner le projet</h2>
+
+    <h3>A. Le pipeline CLI (fonctionnel)</h3>
+    <ol class="steps">
+      <li><strong>Installer les dépendances</strong>
+        <pre><code>cd "C:\Users\Asmaa Nadir\scopus-collaboration-project"
+pip install -r requirements.txt</code></pre>
+      </li>
+      <li><strong>Configurer la clé API</strong> (PowerShell)
+        <pre><code>$env:SCOPUS_API_KEY = "ta_cle_dev_elsevier"
+$env:SCOPUS_INSTTOKEN = "ton_insttoken"   # optionnel</code></pre>
+      </li>
+      <li><strong>Exécuter les étapes dans l'ordre</strong> (déjà validées, données déjà présentes dans <code>data/output/</code>) :
+        <pre><code>python scripts\build_scopus_dataset.py     # deja fait : 5731 lignes, 215/215
+python scripts\qc_dataset.py
+python scripts\build_expertise_profiles.py
+python scripts\fetch_coauthors.py
+python scripts\collaboration_recommendations.py
+python scripts\consortium_suggestions.py
+python scripts\trends_dashboard_data.py
+python scripts\render_dashboard.py
+python scripts\strategy_advisor.py
+python scripts\semantic_search.py "votre question" --topk 10</code></pre>
+      </li>
+      <li><strong>Consulter le dashboard</strong> — ouvrir <code>dashboard.html</code> à la racine du projet dans un navigateur.</li>
+    </ol>
+
+    <h3>B. La couche chatbot RAG (à corriger avant usage — voir §5 et §6)</h3>
+    <ol class="steps">
+      <li><strong>Installer les dépendances manquantes</strong> (absentes de <code>requirements.txt</code>) :
+        <pre><code>pip install fastapi uvicorn streamlit sqlalchemy sentence-transformers</code></pre>
+      </li>
+      <li><strong>Corriger <code>api_app.py</code> et <code>app_proto.py</code></strong> comme décrit en §5-§6.</li>
+      <li><strong>Lancer l'API</strong> (terminal 1)
+        <pre><code>python -m uvicorn api_app:app --host 127.0.0.1 --port 8000</code></pre>
+      </li>
+      <li><strong>Lancer l'interface</strong> (terminal 2, en gardant le premier ouvert)
+        <pre><code>python -m streamlit run app_proto.py</code></pre>
+        puis ouvrir <span class="mono">http://localhost:8501</span>.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> Rôle réel de la couche chatbot par rapport au premier cas d'usage</h2>
+    <p><code>TRACE.md</code> est explicite : parmi les 4 cas d'usage envisagés (tableau de bord de tendances, moteur de collaboration, conseiller stratégique, assistant de recherche sémantique), <strong>le premier priorisé et implémenté est le moteur de recommandation de collaborations inter-laboratoires</strong> (étape 5, <code>scripts/collaboration_recommendations.py</code> + <code>scripts/consortium_suggestions.py</code>) : 352 collaborations existantes détectées, 200 recommandations générées, 14 consortiums candidats — entièrement testé et vérifié manuellement.</p>
+
+    <div class="callout">
+      <b>Constat —</b> la couche chatbot (<code>app_proto.py</code> / <code>api_app.py</code> / <code>db_service.py</code>) <strong>ne consulte à aucun moment</strong> les sorties de ce premier cas d'usage : ni <code>collaboration_existing_edges.csv</code>, ni <code>collaboration_recommendations.csv</code>, ni <code>consortium_suggestions.csv</code>. <code>db_service.py</code> interroge uniquement les profils de chercheurs (nom, laboratoire, équipe, établissement, compétences) par similarité d'embedding — c'est un moteur de recherche de chercheurs, pas une interface de consultation des recommandations de collaboration.
+    </div>
+
+    <p>Concrètement, aujourd'hui le chatbot répond à « quels chercheurs travaillent sur X ? » mais ne peut pas répondre à « quelles collaborations inter-laboratoires sont recommandées pour X ? », alors que cette seconde question est précisément le livrable déjà produit et validé par le pipeline CLI.</p>
+
+    <p>Le chatbot recoupe en réalité plus le <strong>4<sup>e</sup> cas d'usage</strong> (assistant de recherche sémantique) — déjà couvert, indépendamment, par <code>scripts/semantic_search.py</code> (BM25 + reranking LLM optionnel, sur le corpus des publications). Les deux implémentations existent en parallèle sans se recouper : <code>semantic_search.py</code> cherche des <em>publications</em> pertinentes avec justification, le chatbot cherche des <em>chercheurs</em> par similarité de profil.</p>
+
+    <h3>Pour que le chatbot serve réellement le premier cas d'usage</h3>
+    <ul>
+      <li>Charger <code>collaboration_recommendations.csv</code> et <code>consortium_suggestions.csv</code> en base (nouvelles tables ou lecture directe), au même titre que <code>researcher_profiles.json</code> l'est aujourd'hui.</li>
+      <li>Exposer une route/intention dédiée (ex. « recommande-moi des collaborations pour {chercheur} ») distincte de la recherche de profil actuelle, plutôt que de mélanger les deux dans un unique <code>/search</code>.</li>
+      <li>Clarifier, avant toute nouvelle itération, si l'objectif du chatbot est de remplacer les CSV/dashboard existants par une interface conversationnelle unique (dernier point de la liste « Prochaines étapes » de <code>TRACE.md</code>), ou de rester un outil de recherche de profils complémentaire.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span> Note technique — faisabilité des embeddings titre+résumé</h2>
+    <p>Question posée en cours de revue : les embeddings des chercheurs devraient-ils être calculés à partir du texte réel (titre + résumé) de leurs publications plutôt qu'à partir des mots-clés TF-IDF actuellement utilisés ? Conclusion de l'analyse, non implémentée à ce stade :</p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n">5 656 / 5 731</div><div class="l">Publications avec résumé</div></div>
+      <div class="stat"><div class="n">173,5</div><div class="l">Mots / résumé (moyenne)</div></div>
+      <div class="stat"><div class="n">29,5</div><div class="l">Publications / chercheur (moyenne)</div></div>
+      <div class="stat"><div class="n">128</div><div class="l">Tokens max du modèle</div></div>
+    </div>
+
+    <div class="callout void">
+      <b>Constat actuel —</b> <code>generate_embeddings.py</code> encode aujourd'hui <code>nom + laboratoire + équipe + établissement + top-20 termes TF-IDF</code> (un sac de mots-clés isolés issu de <code>researcher_profiles.json</code>), et non le texte réel des publications. Le modèle <code>sentence-transformers/distiluse-base-multilingual-cased-v2</code> est de plus limité à <strong>128 tokens</strong> — confirmé par inspection directe du modèle — soit largement moins qu'un seul résumé moyen (173 mots), et très en-deçà des ~29,5 résumés que compte un chercheur en moyenne.
+    </div>
+
+    <p><strong>Verdict : faisable</strong>, à condition de changer la granularité — encoder chaque publication (titre + résumé) individuellement, puis agréger par moyenne des vecteurs au niveau du chercheur, plutôt que de concaténer du texte brut multi-publications qui dépasserait la limite du modèle.</p>
+
+    <h3>Étapes identifiées (non réalisées)</h3>
+    <ol>
+      <li><strong>Prérequis</strong> — <code>migrate.py</code> ne remplit actuellement pas la table <code>Publication</code> (seulement <code>Researcher</code> + <code>Skill</code>) alors que <code>models.py</code> définit déjà ses colonnes ; l'étendre pour insérer chaque publication de <code>dataset_scopus_final.json</code>, liée à son <code>researcher_id</code>.</li>
+      <li>Ajouter une colonne <code>embedding</code> sur <code>Publication</code> (même mécanisme que sur <code>Researcher</code>).</li>
+      <li>Encoder chaque publication (<code>title + abstract</code>, repli sur <code>title</code> seul pour les 75 publications sans résumé) en batch (<code>model.encode(liste, batch_size=32)</code>) plutôt qu'en boucle unitaire.</li>
+      <li>Recalculer <code>Researcher.embedding</code> comme la moyenne des vecteurs de ses publications, au lieu du texte « top-termes + métadonnées » actuel.</li>
+      <li>Adapter <code>db_service.py</code> pour, en complément, permettre une recherche au niveau publication (retrouver l'article précis le plus pertinent, avec citation).</li>
+    </ol>
+    <p style="font-size:12.5px; color:var(--ink-soft);">Coût estimé : encodage de ~5 656 textes en batch avec ce modèle léger — de l'ordre de quelques minutes sur CPU, contre 215 aujourd'hui.</p>
+  </section>
+
+  <footer>
+    <span>Scopus Collaboration Project — rapport d'état</span>
+    <span>Généré le 31 juillet 2026, à partir de TRACE.md, README.md et vérification directe des fichiers</span>
+  </footer>
+
+</div>

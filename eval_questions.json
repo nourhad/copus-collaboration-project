@@ -1,0 +1,62 @@
+[
+  {
+    "question": "chercheurs travaillant sur l'IoT et l'internet des objets",
+    "expected_keywords": ["iot", "internet things", "interoperability", "smart"]
+  },
+  {
+    "question": "recherche sur la blockchain",
+    "expected_keywords": ["blockchain"]
+  },
+  {
+    "question": "intelligence artificielle et apprentissage automatique",
+    "expected_keywords": ["machine learning", "learning", "ai", "artificial intelligence", "machine"]
+  },
+  {
+    "question": "corrosion et inhibiteurs pour l'acier",
+    "expected_keywords": ["corrosion", "inhibition", "inhibitor", "steel", "mild steel"]
+  },
+  {
+    "question": "energie renouvelable et panneaux solaires",
+    "expected_keywords": ["solar", "photovoltaic", "renewable", "thermal", "energy"]
+  },
+  {
+    "question": "docking moleculaire et decouverte de medicaments",
+    "expected_keywords": ["docking molecular", "molecular docking", "admet", "virtual screening", "adme"]
+  },
+  {
+    "question": "reconnaissance faciale et vision par ordinateur",
+    "expected_keywords": ["detection", "recognition", "segmentation", "vision", "image"]
+  },
+  {
+    "question": "apprentissage en ligne et technologies educatives",
+    "expected_keywords": ["learning", "education", "students", "teaching", "digital"]
+  },
+  {
+    "question": "geosciences et environnement",
+    "expected_keywords": ["environment", "geoscience", "sediments", "climate", "geospatial"]
+  },
+  {
+    "question": "physique de la matiere condensee",
+    "expected_keywords": ["dielectric", "magnetic", "thermal", "physics", "diffraction"]
+  },
+  {
+    "question": "biologie et sante publique",
+    "expected_keywords": ["health", "biology", "medicine", "nursing", "cancer"]
+  },
+  {
+    "question": "cybersecurite et detection d'intrusion",
+    "expected_keywords": ["security", "detection", "cyber", "intrusion", "cryptography"]
+  },
+  {
+    "question": "traitement du signal et telecommunications",
+    "expected_keywords": ["signal", "telecommunications", "communication", "wireless", "antenna"]
+  },
+  {
+    "question": "cancer et therapies moleculaires",
+    "expected_keywords": ["cancer", "treatment", "therapy", "tumor", "molecular"]
+  },
+  {
+    "question": "big data et cloud computing",
+    "expected_keywords": ["big data", "cloud", "data", "computing"]
+  }
+]

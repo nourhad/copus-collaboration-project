@@ -11,3 +11,10 @@ venv/
 # os
 .DS_Store
 Thumbs.db
+
+# base de donnees et logs generes (reproductibles via migrate.py + generate_embeddings*.py)
+*.db
+*.log
+
+# transcript de session brut (pas de la documentation projet)
+historique.md

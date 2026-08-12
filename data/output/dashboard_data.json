@@ -250,206 +250,10 @@
   "network": {
     "nodes": [
       {
-        "id": "ABDENBI.KHOUAJA",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 8,
-        "degree": 2
-      },
-      {
-        "id": "TOURIA.LACHHAB",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "id": "KHALID.ADNAOUI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
         "h_index": 4,
-        "degree": 6
-      },
-      {
-        "id": "MOHAMED.AZZOUAZI",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 9,
-        "degree": 14
-      },
-      {
-        "id": "MOURAD.BENLATTAR",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 9,
-        "degree": 3
-      },
-      {
-        "id": "ILHAM.ZERDANI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 4,
-        "degree": 4
-      },
-      {
-        "id": "AHMED.EDDAOUI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 6,
-        "degree": 7
-      },
-      {
-        "id": "CHAOUKI.SADIK",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 15,
-        "degree": 2
-      },
-      {
-        "id": "HASSAN.TAKI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 10,
-        "degree": 5
-      },
-      {
-        "id": "RACHIDA.AITABDELOUAHID",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 13,
-        "degree": 4
-      },
-      {
-        "id": "YOUSRA.MORSLI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 2,
-        "degree": 4
-      },
-      {
-        "id": "NABIL.AHARRANE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 5,
-        "degree": 2
-      },
-      {
-        "id": "TAOUFIK.SAID",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 6,
-        "degree": 2
-      },
-      {
-        "id": "ABDELMOTTALIB.NAHLI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 4,
-        "degree": 1
-      },
-      {
-        "id": "Mourad.ELHABCHI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 8,
-        "degree": 5
-      },
-      {
-        "id": "RACHIDA.MOULTIF",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 4,
-        "degree": 7
-      },
-      {
-        "id": "YMAN.CHEMLAL",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 3,
-        "degree": 3
-      },
-      {
-        "id": "AZIZ.BOUTOUIL",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 9,
-        "degree": 2
-      },
-      {
-        "id": "FOUAD.ALLOUN",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 4,
-        "degree": 1
-      },
-      {
-        "id": "MOHAMED.BENNAI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 23,
-        "degree": 4
-      },
-      {
-        "id": "ABDELKEBIR.KENZ",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 4,
-        "degree": 5
-      },
-      {
-        "id": "WADI.BADRI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 12,
-        "degree": 4
-      },
-      {
-        "id": "MHAMMED.MAZROUI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 25,
-        "degree": 5
-      },
-      {
-        "id": "SAID.BELAAOUAD",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 20,
-        "degree": 8
-      },
-      {
-        "id": "ELMOSTAFA.TACE",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 3,
-        "degree": 4
-      },
-      {
-        "id": "Rabab.TABITE",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 2,
-        "degree": 1
-      },
-      {
-        "id": "MINA.OUMAM",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 21,
-        "degree": 3
-      },
-      {
-        "id": "SARA.OUAHABI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 8,
-        "degree": 11
-      },
-      {
-        "id": "MOHAMMED.MENGGAD",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 1,
-        "degree": 2
-      },
-      {
-        "id": "ANASS.KETTANI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 13,
         "degree": 7
       },
       {
@@ -460,242 +264,39 @@
         "degree": 6
       },
       {
-        "id": "Imane.BOUMANCHAR",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 7,
-        "degree": 2
-      },
-      {
-        "id": "AZIZA.ELBAKALI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 0,
-        "degree": 2
-      },
-      {
-        "id": "SAID.BAKKALI",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 7,
-        "degree": 1
-      },
-      {
-        "id": "Soufiane.ZERRAF",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 10,
-        "degree": 7
-      },
-      {
-        "id": "IMANE.ELBERRAI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 3,
-        "degree": 4
-      },
-      {
-        "id": "BRAHIM.ELOUARDI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "id": "Rabab.TABITE",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
         "h_index": 2,
         "degree": 1
       },
       {
-        "id": "KARIMA.SAMIR",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 8,
+        "id": "YMAN.CHEMLAL",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 3,
+        "degree": 3
+      },
+      {
+        "id": "ABDELAZIZ.ETTAOUFIK",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 5,
+        "degree": 7
+      },
+      {
+        "id": "ASMAE.GUENNOUN",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 2,
         "degree": 5
       },
       {
-        "id": "SAIDA.ALIKOUSS",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 4,
-        "degree": 3
-      },
-      {
-        "id": "DRISS.BORIKY",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 6,
-        "degree": 4
-      },
-      {
-        "id": "ELHABIB.BENLAHMAR",
+        "id": "YASSINE.ELGHOUMARI",
         "laboratoire": "Technologie de l'Information et Modélisation",
         "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 16,
-        "degree": 14
-      },
-      {
-        "id": "FAOUZIA.BENABBOU",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 17,
-        "degree": 7
-      },
-      {
-        "id": "MOHAMED.IDIRI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 11,
-        "degree": 3
-      },
-      {
-        "id": "AOUATIF.DEZAIRI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
         "h_index": 8,
         "degree": 4
-      },
-      {
-        "id": "NAWAL.SAEL",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 16,
-        "degree": 7
-      },
-      {
-        "id": "ABDELHAFID.BASSOU",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 3,
-        "degree": 3
-      },
-      {
-        "id": "Allal.LABRIKI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 4,
-        "degree": 2
-      },
-      {
-        "id": "NADIA.BARHOUN",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 10,
-        "degree": 1
-      },
-      {
-        "id": "ZOUHIR.BAROUDI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 3,
-        "degree": 4
-      },
-      {
-        "id": "HANANE.FERJOUCHIA",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 7,
-        "degree": 3
-      },
-      {
-        "id": "MOHAMED.BOUR",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 3,
-        "degree": 6
-      },
-      {
-        "id": "OUAFAE.ELHAITAMY",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 2,
-        "degree": 3
-      },
-      {
-        "id": "RACHID.NASSIF",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 4,
-        "degree": 2
-      },
-      {
-        "id": "MOHAMMED.AITDAOUD",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 6,
-        "degree": 6
-      },
-      {
-        "id": "ZOUBIDA.SAKHI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 8,
-        "degree": 2
-      },
-      {
-        "id": "KHALID.KANDALI",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 7,
-        "degree": 1
-      },
-      {
-        "id": "AHMED.FEKRI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 13,
-        "degree": 4
-      },
-      {
-        "id": "FATNA.EDDAQAQ",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 2,
-        "degree": 3
-      },
-      {
-        "id": "MOSTAFA.OUKASSOU",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 13,
-        "degree": 3
-      },
-      {
-        "id": "OUAFA.ELHAMMOUMI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 8,
-        "degree": 2
-      },
-      {
-        "id": "MOHAMMED.BELGHITI",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 31,
-        "degree": 3
-      },
-      {
-        "id": "FOUAD.LAHMIDI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 6,
-        "degree": 4
-      },
-      {
-        "id": "SAID.GMOUH",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 30,
-        "degree": 5
-      },
-      {
-        "id": "ABDELLAH.HAMDAOUI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 7,
-        "degree": 2
-      },
-      {
-        "id": "JAMAL.MOUSLIM",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 3,
-        "degree": 6
       },
       {
         "id": "HAMZA.BOUTAYEB",
@@ -705,107 +306,233 @@
         "degree": 6
       },
       {
-        "id": "LAILA.MOUAKKIR",
+        "id": "KHADIJA.ACHTAICH",
         "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 5,
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 4,
         "degree": 6
       },
       {
-        "id": "Abderrazak.BOUBEKRI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "id": "ASMAA.BENBIYI",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 12,
+        "degree": 1
+      },
+      {
+        "id": "FOUAD.ALLOUN",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 4,
+        "degree": 1
+      },
+      {
+        "id": "HANAN.ELAOUOUAD",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 9,
+        "degree": 1
+      },
+      {
+        "id": "ABDELLATIF.SLIMANI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 8,
+        "degree": 1
+      },
+      {
+        "id": "MHAMMED.ELKOUALI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 19,
+        "degree": 18
+      },
+      {
+        "id": "MOHAMED.FARH",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 4,
+        "degree": 1
+      },
+      {
+        "id": "MOUNIR.SADIQ",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
         "h_index": 5,
         "degree": 4
       },
       {
-        "id": "SOUMIA.MORDANE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "id": "OUAFAE.ELHAITAMY",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 2,
+        "degree": 3
+      },
+      {
+        "id": "MOURAD.BENLATTAR",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
         "h_index": 9,
-        "degree": 10
+        "degree": 3
       },
       {
-        "id": "ABDELMJID.ABOURRICHE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 18,
-        "degree": 6
-      },
-      {
-        "id": "AMAL.ZAOUCH",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 0,
-        "degree": 2
-      },
-      {
-        "id": "ABDELKBIR.ERROUGUI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 15,
-        "degree": 6
-      },
-      {
-        "id": "ABDELHAK.CHAKLI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 1,
-        "degree": 1
-      },
-      {
-        "id": "MOHAMED.RADID",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 10,
-        "degree": 5
-      },
-      {
-        "id": "SOUFIANE.ARDCHIR",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 7,
-        "degree": 5
-      },
-      {
-        "id": "MOHSSINE.BENTAIB",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "id": "IMANE.ELBERRAI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
         "h_index": 3,
         "degree": 4
       },
       {
-        "id": "HALIMA.LEBRAZI",
+        "id": "NADIA.BARHOUN",
         "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
         "h_index": 10,
-        "degree": 4
-      },
-      {
-        "id": "YOUNES.ABBOUD",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 25,
-        "degree": 6
-      },
-      {
-        "id": "YOUSSEF.ELHAFIDI",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 1,
         "degree": 1
       },
       {
-        "id": "MOHAMED.GHAZOUANI",
+        "id": "AZIZA.ELBAKALI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 0,
+        "degree": 2
+      },
+      {
+        "id": "LAILA.BENNANI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 9,
+        "degree": 10
+      },
+      {
+        "id": "ABDESLAM.ELBOUARI",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 4,
+        "degree": 4
+      },
+      {
+        "id": "MOHAMMED.AITDAOUD",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 6,
+        "degree": 6
+      },
+      {
+        "id": "ABDERRAHIM.ELADRAOUI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 4,
+        "degree": 3
+      },
+      {
+        "id": "ELHABIB.BENLAHMAR",
         "laboratoire": "Technologie de l'Information et Modélisation",
         "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 4,
+        "h_index": 16,
+        "degree": 14
+      },
+      {
+        "id": "SANAA.ELFILALI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 11,
+        "degree": 9
+      },
+      {
+        "id": "FATIHA.AMEGRISSI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 3,
         "degree": 5
       },
       {
-        "id": "Ayoub.BELGHITI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "id": "MOHAMED.TALEA",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 25,
+        "degree": 9
+      },
+      {
+        "id": "FAOUZIA.BENABBOU",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 17,
+        "degree": 7
+      },
+      {
+        "id": "AHMED.FEKRI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 13,
+        "degree": 4
+      },
+      {
+        "id": "AHMED.EDDAOUI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 6,
+        "degree": 7
+      },
+      {
+        "id": "SAMIA.YOUSFI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 5,
+        "degree": 6
+      },
+      {
+        "id": "TARIK.CHAFIQ",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 6,
+        "degree": 6
+      },
+      {
+        "id": "HICHAM.BAHRI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 6,
+        "degree": 3
+      },
+      {
+        "id": "Mourad.ELHABCHI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 8,
+        "degree": 5
+      },
+      {
+        "id": "Soufiane.ZERRAF",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 10,
+        "degree": 7
+      },
+      {
+        "id": "BRAHIM.ELOUARDI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 2,
+        "degree": 1
+      },
+      {
+        "id": "SARA.OUAHABI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 8,
+        "degree": 11
+      },
+      {
+        "id": "Imane.AGMOUR",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 9,
+        "degree": 2
+      },
+      {
+        "id": "YOUSRA.MORSLI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
         "h_index": 2,
         "degree": 4
       },
@@ -815,6 +542,118 @@
         "laboratoire_complet": "Laboratoire Biologie et Santé",
         "h_index": 25,
         "degree": 1
+      },
+      {
+        "id": "SAID.BENKADDOUR",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 1,
+        "degree": 1
+      },
+      {
+        "id": "HASSAN.TAKI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 10,
+        "degree": 5
+      },
+      {
+        "id": "SOUMAYA.OUNACER",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 7,
+        "degree": 11
+      },
+      {
+        "id": "NABIL.AHARRANE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 5,
+        "degree": 2
+      },
+      {
+        "id": "ABDENBI.KHOUAJA",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 8,
+        "degree": 2
+      },
+      {
+        "id": "MERYEM.BOUQDAYR",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 3,
+        "degree": 2
+      },
+      {
+        "id": "YOUNES.ABBOUD",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 25,
+        "degree": 6
+      },
+      {
+        "id": "MOHAMMED.BERRADA",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 32,
+        "degree": 7
+      },
+      {
+        "id": "RACHID.NASSIF",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 4,
+        "degree": 2
+      },
+      {
+        "id": "ZOUHIR.BAROUDI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 3,
+        "degree": 4
+      },
+      {
+        "id": "Ayoub.BELGHITI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 2,
+        "degree": 4
+      },
+      {
+        "id": "MOHAMED.IDIRI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 11,
+        "degree": 3
+      },
+      {
+        "id": "MOHAMMED.BELGHITI",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 31,
+        "degree": 3
+      },
+      {
+        "id": "SAID.BAKKALI",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 7,
+        "degree": 1
+      },
+      {
+        "id": "MOHAMED.AZZOUAZI",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 9,
+        "degree": 14
+      },
+      {
+        "id": "JAMAL.MOULINE",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 3,
+        "degree": 4
       },
       {
         "id": "KHADIJA.BOUZKOURA",
@@ -831,46 +670,11 @@
         "degree": 6
       },
       {
-        "id": "HICHAM.BAHRI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 6,
-        "degree": 3
-      },
-      {
-        "id": "RACHID.ESSAMOUD",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 5,
-        "degree": 2
-      },
-      {
-        "id": "BOUCHRA.RACHDI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 1,
-        "degree": 2
-      },
-      {
         "id": "ABDESSAMAD.BELANGOUR",
         "laboratoire": "Autres",
         "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
         "h_index": 16,
         "degree": 4
-      },
-      {
-        "id": "SOUMIA.BELOUAFA",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 8,
-        "degree": 2
-      },
-      {
-        "id": "KHADIJA.ACHTAICH",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 4,
-        "degree": 6
       },
       {
         "id": "Karima.MOHTADI",
@@ -880,32 +684,53 @@
         "degree": 5
       },
       {
-        "id": "ABDERRAHMANE.DAIF",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "id": "OMAR.TANANE",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 16,
+        "degree": 7
+      },
+      {
+        "id": "ABDELMOTTALIB.NAHLI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 4,
+        "degree": 1
+      },
+      {
+        "id": "TOURIA.LACHHAB",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
         "h_index": 4,
         "degree": 6
       },
       {
-        "id": "MOUNIR.SADIQ",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
-        "h_index": 5,
-        "degree": 4
+        "id": "SOUFIANE.MAIMOUNI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 10,
+        "degree": 6
       },
       {
-        "id": "JAMAL.MOULINE",
+        "id": "ABDELKEBIR.KENZ",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 4,
+        "degree": 5
+      },
+      {
+        "id": "ABDELMJID.ABOURRICHE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 18,
+        "degree": 6
+      },
+      {
+        "id": "ABDELHAFID.BASSOU",
         "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
         "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
         "h_index": 3,
-        "degree": 4
-      },
-      {
-        "id": "HANAN.ELAOUOUAD",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 9,
-        "degree": 1
+        "degree": 3
       },
       {
         "id": "Sara.BIDAH",
@@ -915,80 +740,136 @@
         "degree": 3
       },
       {
-        "id": "SAID.NOUH",
+        "id": "WADI.BADRI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 12,
+        "degree": 4
+      },
+      {
+        "id": "NACEUR.ACHTAICH",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 9,
+        "degree": 5
+      },
+      {
+        "id": "MOHAMED.BOUR",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 3,
+        "degree": 6
+      },
+      {
+        "id": "HANANE.FERJOUCHIA",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 7,
+        "degree": 3
+      },
+      {
+        "id": "SAIDA.ALIKOUSS",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 4,
+        "degree": 3
+      },
+      {
+        "id": "Allal.LABRIKI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 4,
+        "degree": 2
+      },
+      {
+        "id": "KAMAL.ABDERRAFI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 14,
+        "degree": 8
+      },
+      {
+        "id": "KHALID.KANDALI",
         "laboratoire": "Technologie de l'Information et Modélisation",
         "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 7,
+        "degree": 1
+      },
+      {
+        "id": "OMAR.ZAKARY",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 12,
+        "degree": 5
+      },
+      {
+        "id": "FOUAD.LAHMIDI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 6,
+        "degree": 4
+      },
+      {
+        "id": "Imane.BOUMANCHAR",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 7,
+        "degree": 2
+      },
+      {
+        "id": "ASMAA.DRIGHIL",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 4,
+        "degree": 6
+      },
+      {
+        "id": "RHMA.ADHIRI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
         "h_index": 7,
         "degree": 6
       },
       {
-        "id": "IMAD.ACHIK",
+        "id": "AMAL.ZAOUCH",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 0,
+        "degree": 2
+      },
+      {
+        "id": "ABDELLAH.HAMDAOUI",
         "laboratoire": "Laboratoire de Physique de la Matière Condensée",
         "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 7,
+        "degree": 2
+      },
+      {
+        "id": "SOUMIA.BELOUAFA",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
         "h_index": 8,
         "degree": 2
       },
       {
-        "id": "GHALEM.ZAHOUR",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 2,
-        "degree": 2
-      },
-      {
-        "id": "HASSAN.LAARABI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 7,
-        "degree": 5
-      },
-      {
-        "id": "AICHA.NORDINE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 5,
+        "id": "ABDELHAK.CHAKLI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 1,
         "degree": 1
       },
       {
-        "id": "LAMIA.BOURJA",
+        "id": "SAID.OUASKIT",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 24,
+        "degree": 10
+      },
+      {
+        "id": "MOUNA.BOUAMRANI",
         "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
         "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
         "h_index": 6,
-        "degree": 1
-      },
-      {
-        "id": "ASMAE.GUENNOUN",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 2,
-        "degree": 5
-      },
-      {
-        "id": "KHALID.ADNAOUI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 4,
-        "degree": 7
-      },
-      {
-        "id": "MBARKA.MOURABIT",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 3,
-        "degree": 2
-      },
-      {
-        "id": "LAILA.LAASRI",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 6,
-        "degree": 2
-      },
-      {
-        "id": "YOUSSEF.NAIMI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 11,
         "degree": 7
       },
       {
@@ -999,66 +880,24 @@
         "degree": 3
       },
       {
-        "id": "SAID.BENKADDOUR",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 1,
-        "degree": 1
-      },
-      {
-        "id": "SAMIA.BENNANI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 2,
+        "id": "CHAOUKI.SADIK",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 15,
         "degree": 2
       },
       {
-        "id": "ABDELILAH.AKOUIBAA",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 12,
-        "degree": 4
-      },
-      {
-        "id": "SAID.OUASKIT",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 24,
-        "degree": 10
-      },
-      {
-        "id": "ABDELHAKIM.ALALI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 3,
-        "degree": 3
-      },
-      {
-        "id": "KAMAL.ABDERRAFI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 14,
-        "degree": 8
-      },
-      {
-        "id": "MOSTAFA.HANOUNE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 6,
+        "id": "SOUFIANE.ARDCHIR",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 7,
         "degree": 5
       },
       {
-        "id": "NACEUR.ACHTAICH",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 9,
-        "degree": 5
-      },
-      {
-        "id": "YOUSSEF.SEFRI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 3,
+        "id": "LATIFA.ROHI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 5,
         "degree": 1
       },
       {
@@ -1069,46 +908,39 @@
         "degree": 3
       },
       {
-        "id": "SAMIR.CHTITA",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 37,
-        "degree": 14
-      },
-      {
-        "id": "ABDERRAHIM.ELADRAOUI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 4,
-        "degree": 3
-      },
-      {
-        "id": "SOUAD.RAHIM",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 2,
-        "degree": 5
-      },
-      {
-        "id": "IMANE.YAMARI",
+        "id": "ABDELKBIR.ERROUGUI",
         "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
         "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
         "h_index": 15,
         "degree": 6
       },
       {
-        "id": "ABDELAZIZ.ETTAOUFIK",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 5,
-        "degree": 7
+        "id": "YOUSSEF.ELHAFIDI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 1,
+        "degree": 1
       },
       {
-        "id": "NADIA.IOUNES",
+        "id": "BOUAZZA.BRAIKAT",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 22,
+        "degree": 1
+      },
+      {
+        "id": "JAMAL.MOUSLIM",
         "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
         "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 5,
-        "degree": 2
+        "h_index": 3,
+        "degree": 6
+      },
+      {
+        "id": "HASSAN.FOUGRACH",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 10,
+        "degree": 9
       },
       {
         "id": "KELTOUM.ELBOUHMADI",
@@ -1118,27 +950,6 @@
         "degree": 3
       },
       {
-        "id": "SANAA.ELFILALI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
-        "h_index": 11,
-        "degree": 9
-      },
-      {
-        "id": "FATHALLAAH.BAZI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 7,
-        "degree": 5
-      },
-      {
-        "id": "MUSTAPHA.MOUFLIH",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 11,
-        "degree": 1
-      },
-      {
         "id": "ISSAM.ATOUF",
         "laboratoire": "Laboratoire de Traitement de l'Information",
         "laboratoire_complet": "Laboratoire de Traitement de l'Information",
@@ -1146,25 +957,11 @@
         "degree": 5
       },
       {
-        "id": "ASMAA.BENBIYI",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 12,
-        "degree": 1
-      },
-      {
-        "id": "MOHAMED.FARH",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "id": "MOHAMED.GHAZOUANI",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
         "h_index": 4,
-        "degree": 1
-      },
-      {
-        "id": "ABDELLATIF.SLIMANI",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 8,
-        "degree": 1
+        "degree": 5
       },
       {
         "id": "ASSIA.MOUSLIM",
@@ -1181,102 +978,11 @@
         "degree": 1
       },
       {
-        "id": "MOHAMED.TALEA",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 25,
-        "degree": 9
-      },
-      {
-        "id": "MOHAMED.MOUMOU",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 7,
-        "degree": 1
-      },
-      {
-        "id": "RACHID.SAILE",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 21,
-        "degree": 7
-      },
-      {
-        "id": "MHAMMED.ELKOUALI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 19,
-        "degree": 18
-      },
-      {
-        "id": "LAILA.BENNANI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 9,
-        "degree": 10
-      },
-      {
-        "id": "MOUNA.BOUAMRANI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 6,
-        "degree": 7
-      },
-      {
-        "id": "FATIHA.AMEGRISSI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
-        "h_index": 3,
-        "degree": 5
-      },
-      {
-        "id": "ABDESLAM.ELBOUARI",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 4,
-        "degree": 4
-      },
-      {
-        "id": "SMAHANE.SAADI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 8,
-        "degree": 1
-      },
-      {
-        "id": "Imane.AGMOUR",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 9,
-        "degree": 2
-      },
-      {
-        "id": "LATIFA.ROHI",
+        "id": "NADIA.IOUNES",
         "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
         "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
         "h_index": 5,
-        "degree": 1
-      },
-      {
-        "id": "ASMAA.DRIGHIL",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 4,
-        "degree": 6
-      },
-      {
-        "id": "JAMAL.BOUYAGHROUMNI",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 5,
-        "degree": 3
-      },
-      {
-        "id": "RHMA.ADHIRI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
-        "h_index": 7,
-        "degree": 6
+        "degree": 2
       },
       {
         "id": "SALEM.ELOUARITI",
@@ -1286,67 +992,109 @@
         "degree": 1
       },
       {
-        "id": "MERYEM.BOUQDAYR",
+        "id": "MINA.OUMAM",
         "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 3,
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 21,
+        "degree": 3
+      },
+      {
+        "id": "TAOUFIK.SAID",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 6,
         "degree": 2
       },
       {
-        "id": "TARIK.CHAFIQ",
-        "laboratoire": "Laboratoire de Traitement de l'Information",
-        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
-        "h_index": 6,
-        "degree": 6
+        "id": "AICHA.NORDINE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 5,
+        "degree": 1
       },
       {
-        "id": "YASSINE.ELGHOUMARI",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "id": "OUAFA.ELHAMMOUMI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
         "h_index": 8,
+        "degree": 2
+      },
+      {
+        "id": "MOHAMMED.MENGGAD",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 1,
+        "degree": 2
+      },
+      {
+        "id": "RACHIDA.AITABDELOUAHID",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 13,
         "degree": 4
       },
       {
-        "id": "SOUFIANE.MAIMOUNI",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
-        "h_index": 10,
+        "id": "IMANE.YAMARI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 15,
         "degree": 6
       },
       {
-        "id": "MOHAMMED.ELKHASMI",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 0,
-        "degree": 2
+        "id": "HALIMA.LEBRAZI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 10,
+        "degree": 4
       },
       {
-        "id": "OMAR.ZAKARY",
-        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
-        "h_index": 12,
-        "degree": 5
+        "id": "ABDELHAKIM.ALALI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 3,
+        "degree": 3
       },
       {
-        "id": "SAMIA.YOUSFI",
-        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
-        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "id": "LAILA.MOUAKKIR",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
         "h_index": 5,
         "degree": 6
       },
       {
-        "id": "HASSAN.FOUGRACH",
-        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
-        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
-        "h_index": 10,
-        "degree": 9
+        "id": "FATNA.EDDAQAQ",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 2,
+        "degree": 3
       },
       {
-        "id": "MOHAMMED.EZZINE",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 10,
-        "degree": 1
+        "id": "ELMOSTAFA.TACE",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 3,
+        "degree": 4
+      },
+      {
+        "id": "MOSTAFA.OUKASSOU",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 13,
+        "degree": 3
+      },
+      {
+        "id": "BOUCHRA.RACHDI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 1,
+        "degree": 2
+      },
+      {
+        "id": "MBARKA.MOURABIT",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 3,
+        "degree": 2
       },
       {
         "id": "ABDELAZIZ.MARZAK",
@@ -1356,32 +1104,25 @@
         "degree": 12
       },
       {
-        "id": "OMAR.TANANE",
-        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
-        "h_index": 16,
-        "degree": 7
-      },
-      {
-        "id": "BOUAZZA.BRAIKAT",
-        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
-        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
-        "h_index": 22,
+        "id": "MUSTAPHA.MOUFLIH",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 11,
         "degree": 1
       },
       {
-        "id": "MOHAMMED.BERRADA",
-        "laboratoire": "Autres",
-        "laboratoire_complet": "Laboratoire Biologie et Santé",
-        "h_index": 32,
-        "degree": 7
+        "id": "SMAHANE.SAADI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 8,
+        "degree": 1
       },
       {
-        "id": "SOUMAYA.OUNACER",
-        "laboratoire": "Technologie de l'Information et Modélisation",
-        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "id": "FATHALLAAH.BAZI",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
         "h_index": 7,
-        "degree": 11
+        "degree": 5
       },
       {
         "id": "ABDESLAM.ELASSYRY",
@@ -1389,6 +1130,265 @@
         "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
         "h_index": 20,
         "degree": 3
+      },
+      {
+        "id": "NAWAL.SAEL",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 16,
+        "degree": 7
+      },
+      {
+        "id": "RACHID.ESSAMOUD",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 5,
+        "degree": 2
+      },
+      {
+        "id": "MOHAMED.MOUMOU",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 7,
+        "degree": 1
+      },
+      {
+        "id": "ANASS.KETTANI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 13,
+        "degree": 7
+      },
+      {
+        "id": "SAMIR.CHTITA",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 37,
+        "degree": 14
+      },
+      {
+        "id": "RACHIDA.MOULTIF",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 4,
+        "degree": 7
+      },
+      {
+        "id": "MOHAMED.BENNAI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 23,
+        "degree": 4
+      },
+      {
+        "id": "MHAMMED.MAZROUI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 25,
+        "degree": 5
+      },
+      {
+        "id": "ABDERRAHMANE.DAIF",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 4,
+        "degree": 6
+      },
+      {
+        "id": "MOSTAFA.HANOUNE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Intelligence Artificielle et Systèmes",
+        "h_index": 6,
+        "degree": 5
+      },
+      {
+        "id": "MOHSSINE.BENTAIB",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 3,
+        "degree": 4
+      },
+      {
+        "id": "ABDELILAH.AKOUIBAA",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 12,
+        "degree": 4
+      },
+      {
+        "id": "SOUMIA.MORDANE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 9,
+        "degree": 10
+      },
+      {
+        "id": "KARIMA.SAMIR",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 8,
+        "degree": 5
+      },
+      {
+        "id": "ILHAM.ZERDANI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 4,
+        "degree": 4
+      },
+      {
+        "id": "ZOUBIDA.SAKHI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 8,
+        "degree": 2
+      },
+      {
+        "id": "HASSAN.LAARABI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 7,
+        "degree": 5
+      },
+      {
+        "id": "YOUSSEF.NAIMI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 11,
+        "degree": 7
+      },
+      {
+        "id": "DRISS.BORIKY",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 6,
+        "degree": 4
+      },
+      {
+        "id": "Abderrazak.BOUBEKRI",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 5,
+        "degree": 4
+      },
+      {
+        "id": "AZIZ.BOUTOUIL",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 9,
+        "degree": 2
+      },
+      {
+        "id": "RACHID.SAILE",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 21,
+        "degree": 7
+      },
+      {
+        "id": "JAMAL.BOUYAGHROUMNI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 5,
+        "degree": 3
+      },
+      {
+        "id": "SOUAD.RAHIM",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire Biologie et Santé",
+        "h_index": 2,
+        "degree": 5
+      },
+      {
+        "id": "SAID.NOUH",
+        "laboratoire": "Technologie de l'Information et Modélisation",
+        "laboratoire_complet": "Technologie de l'Information et Modélisation",
+        "h_index": 7,
+        "degree": 6
+      },
+      {
+        "id": "YOUSSEF.SEFRI",
+        "laboratoire": "Laboratoire de Traitement de l'Information",
+        "laboratoire_complet": "Laboratoire de Traitement de l'Information",
+        "h_index": 3,
+        "degree": 1
+      },
+      {
+        "id": "MOHAMMED.EZZINE",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 10,
+        "degree": 1
+      },
+      {
+        "id": "AOUATIF.DEZAIRI",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 8,
+        "degree": 4
+      },
+      {
+        "id": "SAID.GMOUH",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Laboratoire d'Ingénierie et de Matériaux",
+        "h_index": 30,
+        "degree": 5
+      },
+      {
+        "id": "GHALEM.ZAHOUR",
+        "laboratoire": "Autres",
+        "laboratoire_complet": "Géosciences, Géomatique et Environnement",
+        "h_index": 2,
+        "degree": 2
+      },
+      {
+        "id": "IMAD.ACHIK",
+        "laboratoire": "Laboratoire de Physique de la Matière Condensée",
+        "laboratoire_complet": "Laboratoire de Physique de la Matière Condensée",
+        "h_index": 8,
+        "degree": 2
+      },
+      {
+        "id": "LAILA.LAASRI",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 6,
+        "degree": 2
+      },
+      {
+        "id": "SAMIA.BENNANI",
+        "laboratoire": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "laboratoire_complet": "Laboratoire d'Analyse, Modélisation et Simulation",
+        "h_index": 2,
+        "degree": 2
+      },
+      {
+        "id": "SAID.BELAAOUAD",
+        "laboratoire": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "laboratoire_complet": "Laboratoire de Chimie Physique des Matériaux Appliqués",
+        "h_index": 20,
+        "degree": 8
+      },
+      {
+        "id": "MOHAMMED.ELKHASMI",
+        "laboratoire": "Laboratoire d'Ecologie et d'Environnement",
+        "laboratoire_complet": "Laboratoire d'Ecologie et d'Environnement",
+        "h_index": 0,
+        "degree": 2
+      },
+      {
+        "id": "LAMIA.BOURJA",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 6,
+        "degree": 1
+      },
+      {
+        "id": "MOHAMED.RADID",
+        "laboratoire": "Laboratoire de Chimie Analytique et Moléculaire",
+        "laboratoire_complet": "Laboratoire de Chimie Analytique et Moléculaire",
+        "h_index": 10,
+        "degree": 5
       }
     ],
     "edges": [
