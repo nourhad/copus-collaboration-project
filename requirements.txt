@@ -4,3 +4,11 @@ pandas
 scikit-learn
 networkx
 rank_bm25
+
+# couche chatbot (API + interface + persistance + embeddings)
+fastapi
+uvicorn
+pydantic
+streamlit
+sqlalchemy
+sentence-transformers
