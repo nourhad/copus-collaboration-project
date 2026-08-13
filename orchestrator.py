@@ -323,10 +323,14 @@ def _summarize_step_for_synthesis(agent_name: str, data: Any, max_items: int = 6
         return "\n".join(lines)
 
     if agent_name == "publication_search":
-        lines = [
-            f"- \"{p['title']}\" par {p.get('researcher_name', 'N/A')} ({p.get('laboratoire', 'N/A')})"
-            for p in data[:max_items]
-        ]
+        lines = []
+        for p in data[:max_items]:
+            line = f"- \"{p['title']}\" par {p.get('researcher_name', 'N/A')} ({p.get('laboratoire', 'N/A')})"
+            abstract = (p.get("abstract") or "").strip()
+            if abstract:
+                snippet = abstract[:280] + ("..." if len(abstract) > 280 else "")
+                line += f"\n  Resume : {snippet}"
+            lines.append(line)
         # Toutes les publications d'un seul et meme auteur (recherche cible plutot que
         # par sujet) : le nom demande dans la question a pu etre corrige (faute de
         # frappe) -- on le precise pour eviter que la synthese ne le "redecouvre" a

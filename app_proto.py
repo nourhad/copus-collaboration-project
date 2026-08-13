@@ -95,6 +95,9 @@ def render_agent_data(agent_name, data):
                 st.markdown(f"**{idx}. {pub['title']}**")
                 st.caption(f"Auteur: {pub.get('researcher_name', 'N/A')} | Laboratoire: {pub.get('laboratoire', 'N/A')}")
                 st.metric("Pertinence", f"{pub.get('score', 0):.0%}")
+                if pub.get("abstract"):
+                    with st.expander("Voir le resume"):
+                        st.write(pub["abstract"])
 
     elif agent_name == "consortium":
         for c in data:
