@@ -3,6 +3,7 @@ from typing import List, Dict, Any, Optional, Tuple
 from sentence_transformers import SentenceTransformer
 from rank_bm25 import BM25Okapi
 import difflib
+import faiss
 import numpy as np
 import re
 
@@ -41,12 +42,45 @@ _PUBLICATION_EMB_NORMS = None
 _PUBLICATION_EMB_IDS = None
 _PUBLICATION_META = None
 
+# Cache des index vectoriels FAISS (un par matrice d'embeddings ci-dessus)
+_RESEARCHER_FAISS_INDEX = None
+_PUBLICATION_FAISS_INDEX = None
 
-def _cosine_scores(matrix: np.ndarray, norms: np.ndarray, query_embedding: np.ndarray) -> np.ndarray:
-    """Similarité cosinus vectorisée entre une requête et toute une matrice de documents."""
-    query_embedding = query_embedding.astype(np.float32)
-    query_norm = np.linalg.norm(query_embedding) or 1e-9
-    return (matrix @ query_embedding) / (norms * query_norm)
+
+def _build_faiss_index(matrix: np.ndarray, norms: np.ndarray) -> faiss.Index:
+    """
+    Construit un index vectoriel FAISS a partir d'une matrice d'embeddings deja chargee.
+    Les vecteurs sont normalises avant indexation pour que le produit scalaire
+    (IndexFlatIP) equivaille a la similarite cosinus utilisee partout ailleurs dans
+    le projet.
+
+    IndexFlatIP fait une recherche EXACTE (pas approximative) : a cette echelle
+    (quelques milliers de vecteurs), c'est le bon choix -- memes resultats qu'un
+    calcul brute-force numpy, mais via une vraie structure d'index plutot qu'un
+    produit matriciel manuel. Si le corpus grossissait significativement, il
+    suffirait de remplacer IndexFlatIP par un index approximatif (IndexHNSWFlat,
+    IndexIVFFlat) sans changer l'appelant.
+    """
+    normalized = matrix / norms[:, None]
+    normalized = np.ascontiguousarray(normalized, dtype=np.float32)
+    index = faiss.IndexFlatIP(normalized.shape[1])
+    index.add(normalized)
+    return index
+
+
+def _faiss_scores(index: faiss.Index, n_total: int, query_embedding: np.ndarray) -> np.ndarray:
+    """
+    Similarite cosinus de la requete contre tous les documents indexes, via FAISS,
+    remise dans l'ordre d'origine des documents (meme forme qu'un calcul dense) pour
+    rester compatible avec la fusion de score hybride (embeddings + BM25) existante.
+    """
+    query = query_embedding.astype(np.float32)
+    query_norm = np.linalg.norm(query) or 1e-9
+    query = (query / query_norm).reshape(1, -1)
+    distances, indices = index.search(query, n_total)
+    scores = np.zeros(n_total, dtype=np.float32)
+    scores[indices[0]] = distances[0]
+    return scores
 
 
 def _tokenize(text: str) -> List[str]:
@@ -155,6 +189,27 @@ def _load_publication_embeddings():
             db.close()
     return _PUBLICATION_EMB_MATRIX, _PUBLICATION_EMB_NORMS, _PUBLICATION_EMB_IDS, _PUBLICATION_META
 
+
+def _load_researcher_faiss_index() -> Optional[faiss.Index]:
+    """Construit et met en cache l'index FAISS des chercheurs (a partir des embeddings deja charges)."""
+    global _RESEARCHER_FAISS_INDEX
+    if _RESEARCHER_FAISS_INDEX is None:
+        matrix, norms, ids, _ = _load_researcher_embeddings()
+        if ids:
+            _RESEARCHER_FAISS_INDEX = _build_faiss_index(matrix, norms)
+    return _RESEARCHER_FAISS_INDEX
+
+
+def _load_publication_faiss_index() -> Optional[faiss.Index]:
+    """Construit et met en cache l'index FAISS des publications (a partir des embeddings deja charges)."""
+    global _PUBLICATION_FAISS_INDEX
+    if _PUBLICATION_FAISS_INDEX is None:
+        matrix, norms, ids, _ = _load_publication_embeddings()
+        if ids:
+            _PUBLICATION_FAISS_INDEX = _build_faiss_index(matrix, norms)
+    return _PUBLICATION_FAISS_INDEX
+
+
 def _load_available_filters():
     """Charger les laboratoires et établissements disponibles."""
     global AVAILABLE_LABS, AVAILABLE_ETABS
@@ -246,13 +301,14 @@ def search_by_similarity(query: str, top_k: int = 10, laboratoire: Optional[str]
     bm25, bm25_ids = _load_researcher_bm25()
     bm25_scores = _bm25_scores_by_id(bm25, bm25_ids, query)
 
-    matrix, norms, ids, meta = _load_researcher_embeddings()
+    _, _, ids, meta = _load_researcher_embeddings()
     if not ids:
         return []
+    faiss_index = _load_researcher_faiss_index()
 
     # Générer l'embedding de la requête nettoyée et calculer toutes les similarités d'un coup
     query_embedding = model.encode(cleaned_query if cleaned_query.strip() else query)
-    embedding_scores = _cosine_scores(matrix, norms, query_embedding)
+    embedding_scores = _faiss_scores(faiss_index, len(ids), query_embedding)
 
     # Normalises une fois hors boucle (accents/apostrophes/casse insensibles, ex: un
     # laboratoire extrait approximativement d'une question en langage naturel doit
@@ -290,12 +346,13 @@ def search_publications_by_similarity(query: str, top_k: int = 10) -> List[Dict[
     bm25, bm25_ids = _load_publication_bm25()
     bm25_scores = _bm25_scores_by_id(bm25, bm25_ids, query)
 
-    matrix, norms, ids, meta = _load_publication_embeddings()
+    _, _, ids, meta = _load_publication_embeddings()
     if not ids:
         return []
+    faiss_index = _load_publication_faiss_index()
 
     query_embedding = model.encode(query)
-    embedding_scores = _cosine_scores(matrix, norms, query_embedding)
+    embedding_scores = _faiss_scores(faiss_index, len(ids), query_embedding)
 
     results = []
     for idx, pub_id in enumerate(ids):
