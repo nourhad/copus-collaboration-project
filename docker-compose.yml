@@ -1,4 +1,16 @@
 services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
   api:
     build: .
     command: uvicorn api_app:app --host 0.0.0.0 --port 8000
@@ -10,6 +22,10 @@ services:
       - hf_cache:/app/.cache/huggingface
     environment:
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - MONGODB_URI=mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 5s
@@ -39,3 +55,4 @@ services:
 
 volumes:
   hf_cache:
+  mongo_data:

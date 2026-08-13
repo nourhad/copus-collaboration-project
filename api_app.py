@@ -23,6 +23,7 @@ from insights_service import (
     get_strategy_for_researcher,
     get_collaboration_recommendations_for_researcher,
 )
+import conversation_logger
 import orchestrator
 
 app = FastAPI(title="Scopus Research API", version="0.3.0")
@@ -342,4 +343,25 @@ def agent(req: AgentRequest):
         raise HTTPException(status_code=400, detail="Question vide")
 
     context = req.context.model_dump() if req.context else None
-    return orchestrator.handle(req.question.strip(), context)
+    result = orchestrator.handle(req.question.strip(), context)
+
+    conversation_logger.log_turn(
+        question=req.question.strip(),
+        context=context,
+        plan=result.get("plan", []),
+        steps=result.get("steps", []),
+        answer=result.get("answer"),
+    )
+
+    return result
+
+
+@app.get("/conversation-logs/recent")
+def conversation_logs_recent(limit: int = 20):
+    """
+    Derniers echanges journalises dans MongoDB (question, plan, agents declenches,
+    reponse) -- utile pour l'analyse d'usage reel, a distinguer des jeux de
+    questions de reference statiques (eval_questions.json, eval_agents.json).
+    Liste vide si MongoDB n'est pas configure/disponible (pas une erreur).
+    """
+    return {"results": conversation_logger.get_recent_turns(limit=limit)}

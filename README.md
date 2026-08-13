@@ -40,6 +40,7 @@ llm_client.py                  # Client bas niveau OpenRouter (call_llm)
 rag_service.py                 # Prompt + reponse RAG pour la recherche simple (/ask)
 orchestrator.py                # Planification (regles + LLM), execution des agents, synthese
 agents/                        # 8 agents specialises, un par cas d'usage (interface commune)
+conversation_logger.py         # Journalisation des echanges dans MongoDB (best-effort)
 api_app.py                     # API FastAPI (endpoints /search, /agent, /ask, ...)
 app_proto.py                   # Interface Streamlit (chat "Assistant" + outils manuels)
 run_app.py                     # Lance API + interface ensemble, ouvre le navigateur
@@ -70,6 +71,12 @@ $env:OPENROUTER_API_KEY = "ta_cle_openrouter"
 Sans `OPENROUTER_API_KEY`, le chatbot reste utilisable (recherche hybride embeddings+BM25,
 résolution floue des noms, tous les agents) mais sans planification LLM ni synthèse en langage
 naturel — l'orchestrateur retombe alors sur ses règles et affiche les résultats bruts.
+
+`MONGODB_URI` (optionnelle, défaut `mongodb://localhost:27017`) active la journalisation des
+échanges (question, agent déclenché, réponse) dans MongoDB — voir
+[`conversation_logger.py`](conversation_logger.py). Sans MongoDB accessible, le chatbot reste
+utilisable à l'identique : la journalisation échoue silencieusement plutôt que de bloquer une
+requête.
 
 ## Utilisation — pipeline batch (collecte et analyses)
 
@@ -148,12 +155,12 @@ echo "OPENROUTER_API_KEY=ta_cle_openrouter" > .env
 docker compose up -d --build
 ```
 
-Deux services démarrent : `api` (FastAPI, port 8000) et `app` (Streamlit, port 8501,
-communique avec `api` via le réseau interne Docker Compose — pas besoin de configurer
-`API_BASE_URL` manuellement, `docker-compose.yml` s'en charge). Le premier démarrage
-télécharge le modèle d'embeddings (~500 Mo, mis en cache dans le volume `hf_cache`
-pour les démarrages suivants) : compter 1-2 minutes avant que `api` passe `healthy`
-et que `app` démarre à son tour.
+Trois services démarrent : `mongo` (journalisation des conversations), `api` (FastAPI, port 8000,
+attend que `mongo` soit sain) et `app` (Streamlit, port 8501, communique avec `api` via le réseau
+interne Docker Compose — pas besoin de configurer `API_BASE_URL`/`MONGODB_URI` manuellement,
+`docker-compose.yml` s'en charge). Le premier démarrage télécharge le modèle d'embeddings
+(~500 Mo, mis en cache dans le volume `hf_cache` pour les démarrages suivants) : compter
+1-2 minutes avant que `api` passe `healthy` et que `app` démarre à son tour.
 
 ```bash
 docker compose logs -f        # suivre les deux services
@@ -178,9 +185,11 @@ d'expertise, graphe de collaboration, consortiums, tendances, stratégie de carr
 [`TRACE.md`](TRACE.md) pour le détail étape par étape.
 
 Couche chatbot fonctionnelle : recherche hybride embeddings (index vectoriel FAISS) + BM25,
-8 agents spécialisés, orchestrateur (règles + LLM + résolution floue des noms), déploiement
-Docker Compose, API + interface testées de bout en bout (navigateur + evaluate_agents.py,
-19/19 en routage+données). Limites connues :
+8 agents spécialisés, orchestrateur (règles + LLM + résolution floue des noms), persistance
+polyglotte (SQLite pour les données structurées chercheurs/publications, MongoDB pour les logs
+de conversation semi-structurés), déploiement Docker Compose (3 services), API + interface
+testées de bout en bout (navigateur + evaluate_agents.py, 19/19 en routage+données). Limites
+connues :
 - 23/215 chercheurs sans compétences indexées (lacune de la collecte en amont, non corrigée) ;
 - la synthèse LLM finale (réponse en langage naturel) reste parfois indisponible (modèle
   gratuit rate-limité) — les données brutes s'affichent toujours en repli.

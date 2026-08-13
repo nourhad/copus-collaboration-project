@@ -13,3 +13,4 @@ streamlit
 sqlalchemy
 sentence-transformers
 faiss-cpu
+pymongo
