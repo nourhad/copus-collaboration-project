@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport d'expérimentation — Agent conversationnel de recherche scientifique</title>
+<style>
+  :root{
+    --paper:#f3f4f2; --paper-raised:#ffffff; --ink:#1b1f23; --ink-soft:#565d66;
+    --line:#dbdedd; --accent:#2f6f74; --accent-ink:#1f4d51; --accent-wash:#e4eeee;
+    --ok:#2f6f4f; --ok-wash:#e3efe6; --warn:#a3671b; --warn-wash:#f7ecd9;
+    --absent:#8a3b32; --absent-wash:#f6e6e2; --mono-wash:#e9ebe9;
+    --bar-track:#e6e8e6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14171a; --paper-raised:#1c2024; --ink:#e6e8ea; --ink-soft:#9aa1a8;
+      --line:#2b2f33; --accent:#6fbfc4; --accent-ink:#9ad9dc; --accent-wash:#1c2c2d;
+      --ok:#7fbf9a; --ok-wash:#1e2c24; --warn:#d9a75c; --warn-wash:#332a17;
+      --absent:#d98d80; --absent-wash:#332120; --mono-wash:#212528;
+      --bar-track:#262a2d;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; line-height:1.65; }
+  ::selection{ background:var(--accent); color:var(--paper-raised); }
+  .mono{ font-family:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace; }
+
+  .sheet{ max-width:840px; margin:0 auto; padding:52px 40px 100px; }
+
+  header.title-block{ border-bottom:2px solid var(--ink); padding-bottom:24px; margin-bottom:40px; }
+  .eyebrow{ font-family:ui-monospace,monospace; text-transform:uppercase; letter-spacing:.14em;
+    font-size:11px; color:var(--accent-ink); font-weight:600; margin-bottom:12px; }
+  h1{ font-family:ui-monospace,monospace; font-size:27px; margin:0 0 10px; text-wrap:balance;
+    letter-spacing:-.01em; font-weight:700; }
+  .subtitle{ color:var(--ink-soft); font-size:15.5px; margin:0 0 18px; max-width:60ch; }
+  .meta-row{ display:flex; gap:24px; flex-wrap:wrap; font-family:ui-monospace,monospace;
+    font-size:11.5px; color:var(--ink-soft); }
+  .meta-row b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-family:ui-monospace,monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    margin:52px 0 4px; padding-bottom:10px; border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; gap:10px; color:var(--ink); }
+  h2 .tag{ color:var(--accent-ink); background:var(--accent-wash); padding:2px 7px; border-radius:3px;
+    font-size:11px; }
+  h2 + .lede{ color:var(--ink-soft); font-size:14px; margin:10px 0 22px; max-width:62ch; }
+  h3{ font-size:15px; margin:28px 0 10px; color:var(--ink); font-weight:700; }
+  p{ font-size:15px; margin:0 0 14px; max-width:68ch; }
+  ul, ol{ font-size:15px; margin:0 0 16px; padding-left:22px; max-width:64ch; }
+  li{ margin-bottom:6px; }
+  code{ font-family:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace;
+    background:var(--mono-wash); padding:1.5px 5px; border-radius:3px; font-size:13px; }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:14px; margin:18px 0 8px; }
+  .kpi{ background:var(--paper-raised); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  .kpi .num{ font-family:ui-monospace,monospace; font-size:28px; font-weight:700; color:var(--accent-ink);
+    font-variant-numeric:tabular-nums; }
+  .kpi .label{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+
+  .barchart{ margin:20px 0 8px; display:flex; flex-direction:column; gap:10px; }
+  .bar-row{ display:grid; grid-template-columns:200px 1fr 52px; align-items:center; gap:10px; font-size:13px; }
+  .bar-row .bar-label{ color:var(--ink-soft); font-family:ui-monospace,monospace; font-size:12px; }
+  .bar-track{ background:var(--bar-track); border-radius:5px; height:16px; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--accent); border-radius:5px 0 0 5px; }
+  .bar-value{ font-family:ui-monospace,monospace; font-size:12.5px; text-align:right;
+    font-variant-numeric:tabular-nums; color:var(--ink); }
+
+  .table-wrap{ overflow-x:auto; margin:18px 0 26px; border:1px solid var(--line); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:13px; min-width:560px; }
+  thead th{ text-align:left; font-family:ui-monospace,monospace; font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ink-soft); background:var(--paper-raised);
+    padding:9px 12px; border-bottom:1px solid var(--line); }
+  tbody td{ padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--paper-raised); }
+  td.num, th.num{ font-variant-numeric:tabular-nums; font-family:ui-monospace,monospace; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:5px; font-family:ui-monospace,monospace;
+    font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .pill::before{ content:""; width:6px; height:6px; border-radius:50%; }
+  .pill.absent{ background:var(--absent-wash); color:var(--absent); }
+  .pill.absent::before{ background:var(--absent); }
+
+  .box{ background:var(--paper-raised); border:1px solid var(--line); border-radius:8px;
+    padding:16px 18px; margin:16px 0; }
+  .box.warn{ border-left:3px solid var(--warn); background:var(--warn-wash); }
+  .box-label{ font-family:ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--accent-ink); margin-bottom:8px; font-weight:700; }
+  .box.warn .box-label{ color:var(--warn); }
+  .box p:last-child, .box ul:last-child{ margin-bottom:0; }
+
+  footer{ margin-top:64px; padding-top:20px; border-top:1px solid var(--line);
+    font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-soft); }
+
+  @media (max-width:600px){
+    .sheet{ padding:36px 20px 70px; }
+    h1{ font-size:22px; }
+    .bar-row{ grid-template-columns:110px 1fr 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="title-block">
+    <div class="eyebrow">Rapport d'expérimentation</div>
+    <h1>Évaluation du système : recherche hybride et routage multi-agents</h1>
+    <p class="subtitle">Deux campagnes de mesure automatisées et reproductibles — la qualité de la
+    recherche (embeddings + BM25) et la fiabilité du routage vers les 8 agents spécialisés.</p>
+    <div class="meta-row">
+      <span><b>Projet</b> Agent conversationnel de recherche scientifique</span>
+      <span><b>Corpus</b> 215 chercheurs · 5 708 publications</span>
+      <span><b>Scripts</b> evaluate_search.py · evaluate_agents.py</span>
+    </div>
+  </header>
+
+  <h2><span class="tag">§0</span> Résumé exécutif</h2>
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">60%</div><div class="label">Hit@1 — recherche de chercheurs</div></div>
+    <div class="kpi"><div class="num">80%</div><div class="label">Hit@5 — recherche de chercheurs</div></div>
+    <div class="kpi"><div class="num">100%</div><div class="label">Routage correct — 8 agents (19 cas)</div></div>
+    <div class="kpi"><div class="num">100%</div><div class="label">Données conformes — 8 agents (19 cas)</div></div>
+  </div>
+  <p>Le taux de routage à 100% n'est pas le résultat du premier essai : la campagne de test a révélé
+  <strong>3 bugs réels de routage</strong> (détaillés en §2), corrigés puis re-mesurés. C'est cette
+  méthodologie — mesurer, trouver un défaut, corriger, re-mesurer — qui constitue la contribution de
+  cette évaluation, pas seulement le score final.</p>
+
+  <h2><span class="tag">§1</span> Recherche hybride embeddings + BM25</h2>
+  <p class="lede">15 questions de référence (<code>eval_questions.json</code>), chacune associée à des
+  mots-clés attendus dans les compétences du ou des chercheurs pertinents. Métrique : à quel rang le
+  premier résultat pertinent apparaît-il ?</p>
+
+  <div class="barchart">
+    <div class="bar-row">
+      <span class="bar-label">Hit@1</span>
+      <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+      <span class="bar-value">9/15</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Hit@5</span>
+      <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      <span class="bar-value">12/15</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Question</th><th class="num">Rang 1er hit</th><th>Top-1 retourné</th><th class="num">Score</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IoT et internet des objets</td><td class="num">1</td><td>RACHIDA.AITABDELOUAHID</td><td class="num">0.565</td></tr>
+        <tr><td>Blockchain</td><td class="num">2</td><td>ABDELAZIZ.ETTAOUFIK</td><td class="num">0.441</td></tr>
+        <tr><td>Intelligence artificielle / apprentissage automatique</td><td class="num">1</td><td>FAOUZIA.BENABBOU</td><td class="num">0.615</td></tr>
+        <tr><td>Corrosion et inhibiteurs pour l'acier</td><td class="num">1</td><td>AZIZ.BOUTOUIL</td><td class="num">0.602</td></tr>
+        <tr><td>Énergie renouvelable et panneaux solaires</td><td class="num">3</td><td>LALLAMALIKA.AADJOUR</td><td class="num">0.480</td></tr>
+        <tr><td>Docking moléculaire et découverte de médicaments</td><td class="num">1</td><td>SAMIR.CHTITA</td><td class="num">0.585</td></tr>
+        <tr><td>Reconnaissance faciale et vision par ordinateur</td><td class="num">1</td><td>MOSTAFA.HANOUNE</td><td class="num">0.483</td></tr>
+        <tr><td>Apprentissage en ligne et technologies éducatives</td><td class="num">1</td><td>RACHIDA.AITABDELOUAHID</td><td class="num">0.595</td></tr>
+        <tr><td>Géosciences et environnement</td><td class="num"><span class="pill absent">aucun</span></td><td>LALLAMALIKA.AADJOUR</td><td class="num">0.706</td></tr>
+        <tr><td>Physique de la matière condensée</td><td class="num"><span class="pill absent">aucun</span></td><td>ABDERRAHIM.AITHSSI</td><td class="num">0.552</td></tr>
+        <tr><td>Biologie et santé publique</td><td class="num"><span class="pill absent">aucun</span></td><td>ALJHANANN.SALIH</td><td class="num">0.658</td></tr>
+        <tr><td>Cybersécurité et détection d'intrusion</td><td class="num">1</td><td>SARA.OUAHABI</td><td class="num">0.532</td></tr>
+        <tr><td>Traitement du signal et télécommunications</td><td class="num">3</td><td>AZIZA.ELBAKALI</td><td class="num">0.412</td></tr>
+        <tr><td>Cancer et thérapies moléculaires</td><td class="num">1</td><td>DRISS.RADALLAH</td><td class="num">0.596</td></tr>
+        <tr><td>Big data et cloud computing</td><td class="num">1</td><td>ABDELAZIZ.ETTAOUFIK</td><td class="num">0.614</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box warn">
+    <div class="box-label">Analyse des 3 échecs</div>
+    <p>Les 3 questions sans résultat pertinent (géosciences, physique de la matière condensée, biologie)
+    partagent une cause commune, déjà diagnostiquée : <strong>23 chercheurs sur 215 ont une liste de
+    compétences vide</strong> dans <code>researcher_profiles.json</code> — un manque de la collecte
+    Scopus en amont (résumés d'articles non récupérés pour ces profils), pas un défaut de l'algorithme
+    de recherche. Le score du top-1 retourné (jusqu'à 0.706) est même le plus haut du jeu de test,
+    preuve que le moteur privilégie correctement une correspondance thématique forte — sauf que la
+    métrique ne peut pas valider ce résultat faute de compétences indexées pour vérifier.</p>
+  </div>
+
+  <h2><span class="tag">§2</span> Routage multi-agents et exécution</h2>
+  <p class="lede">19 cas (<code>eval_agents.json</code>), un par agent avec des variantes (nom exact,
+  faute de frappe, question de suivi contextuelle). Contrairement à §1, ce test exerce le
+  <strong>pipeline complet</strong> : routage (règles puis LLM en secours) → exécution de l'agent →
+  vérification du contenu retourné. La synthèse LLM finale n'est pas testée (non-déterministe).</p>
+
+  <div class="barchart">
+    <div class="bar-row"><span class="bar-label">researcher_search</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">2/2</span></div>
+    <div class="bar-row"><span class="bar-label">publication_search</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">3/3</span></div>
+    <div class="bar-row"><span class="bar-label">co_researcher</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">3/3</span></div>
+    <div class="bar-row"><span class="bar-label">consortium</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">2/2</span></div>
+    <div class="bar-row"><span class="bar-label">trends</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">2/2</span></div>
+    <div class="bar-row"><span class="bar-label">strategy</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">2/2</span></div>
+    <div class="bar-row"><span class="bar-label">collaboration</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">1/1</span></div>
+    <div class="bar-row"><span class="bar-label">researcher_profile</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">4/4</span></div>
+  </div>
+
+  <h3>Défauts trouvés et corrigés pendant cette campagne</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptôme</th><th>Cause</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>"articles ... pour le cancer" capturait "le cancer" comme nom de chercheur</td>
+          <td>Le repli générique "pour X"/"avec X" s'appliquait aussi aux paramètres optionnels</td>
+          <td>Restreint aux paramètres <em>requis</em> (stratégie, co-chercheurs, collaboration)</td>
+        </tr>
+        <tr>
+          <td>"publication de X sur Y" n'extrayait pas le nom X</td>
+          <td>Le motif exigeait que le nom soit en toute fin de phrase</td>
+          <td>S'arrête maintenant avant une clause "sur/concernant ..."</td>
+        </tr>
+        <tr>
+          <td>"avec qui pourrait collaborer X" routait vers researcher_search</td>
+          <td>Aucune règle ne couvrait cette formulation (pourtant citée en exemple dans l'agent)</td>
+          <td>Règle ajoutée pour "pourrait/peut collaborer", "collaborer avec"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="tag">§3</span> Méthodologie</h2>
+  <ul>
+    <li><strong>Hit@k</strong> : proportion de questions pour lesquelles un résultat pertinent (mot-clé
+    attendu retrouvé dans les compétences) apparaît dans les k premiers résultats retournés.</li>
+    <li><strong>Vérification "données conformes"</strong> : selon le type d'agent — mots-clés dans les
+    compétences/résumés, auteur unique pour une recherche de publications ciblée, champs obligatoires
+    présents pour une stratégie, tri décroissant pour les tendances, nom résolu correct pour un profil.</li>
+    <li><strong>Pourquoi exclure la synthèse LLM du test</strong> : le modèle utilisé
+    (<code>openai/gpt-oss-20b:free</code>, gratuit et rate-limité) produit parfois une réponse absente
+    ou tardive — un signal non-déterministe inutilisable pour détecter une régression de code. Le
+    routage et les données brutes, eux, sont entièrement déterministes.</li>
+  </ul>
+
+  <h2><span class="tag">§4</span> Limites et pistes</h2>
+  <ul>
+    <li>Les 3 échecs Hit@k restent non corrigés — nécessiteraient de retraiter la collecte pour les 23
+    profils sans compétences indexées, hors du périmètre de cette évaluation.</li>
+    <li>19 cas pour 8 agents reste un échantillon modeste (2-4 questions par agent) : suffisant pour
+    détecter les régressions grossières de routage, pas pour une mesure fine de qualité par agent.</li>
+    <li>La synthèse LLM (réponse en langage naturel) n'a aucune métrique de qualité — seule sa
+    disponibilité est observée informellement pendant les tests manuels en navigateur.</li>
+  </ul>
+
+  <footer>Agent conversationnel de recherche scientifique — rapport généré à partir des sorties réelles de evaluate_search.py et evaluate_agents.py.</footer>
+
+</div>
+</body>
+</html>

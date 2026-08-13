@@ -186,8 +186,10 @@ Docker Compose, API + interface testées de bout en bout (navigateur + evaluate_
   gratuit rate-limité) — les données brutes s'affichent toujours en repli.
 
 Notes techniques complémentaires : [`rapport_technique.html`](rapport_technique.html) (état du
-code, architecture) et un rapport d'architecture RAG dédié (embeddings, tokenisation, bases
-vectorielles, chunking, déploiement) disponible en artefact séparé.
+code, architecture), [`rapport_experimentation.html`](rapport_experimentation.html) (résultats
+mesurés Hit@1/Hit@5 et routage 8 agents, méthodologie, limites), et un rapport d'architecture RAG
+dédié (embeddings, tokenisation, bases vectorielles, chunking, déploiement) disponible en artefact
+séparé.
 
 ## Sécurité
 
