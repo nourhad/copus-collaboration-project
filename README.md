@@ -135,14 +135,41 @@ L'interface Streamlit s'ouvre sur un onglet **Assistant** (chat en langage natur
 automatiquement vers le bon agent) et un onglet **Recherche manuelle avancée** (accès direct à
 chaque outil : co-chercheurs, publications, consortiums, tendances, stratégie, collaboration).
 
-### Évaluer la qualité de la recherche
+### Avec Docker
+
+Les étapes 1-2 ci-dessus (base + embeddings) doivent avoir été faites au moins une fois en local
+au préalable — les conteneurs montent `scopus_data.db` et `data/` en volume plutôt que de les
+regénérer au démarrage.
 
 ```bash
-python scripts/evaluate_search.py
+# Cle OpenRouter dans un fichier .env a la racine (jamais commite, deja dans .gitignore)
+echo "OPENROUTER_API_KEY=ta_cle_openrouter" > .env
+
+docker compose up -d --build
 ```
 
-Mesure Hit@1/Hit@5 sur les 15 questions de référence de `eval_questions.json` (nom du chercheur
-attendu retrouvé en 1ère position / dans le top 5).
+Deux services démarrent : `api` (FastAPI, port 8000) et `app` (Streamlit, port 8501,
+communique avec `api` via le réseau interne Docker Compose — pas besoin de configurer
+`API_BASE_URL` manuellement, `docker-compose.yml` s'en charge). Le premier démarrage
+télécharge le modèle d'embeddings (~500 Mo, mis en cache dans le volume `hf_cache`
+pour les démarrages suivants) : compter 1-2 minutes avant que `api` passe `healthy`
+et que `app` démarre à son tour.
+
+```bash
+docker compose logs -f        # suivre les deux services
+docker compose down           # arreter et supprimer les conteneurs
+```
+
+Note technique : le `Dockerfile` installe explicitement la variante CPU-only de PyTorch
+(`--index-url https://download.pytorch.org/whl/cpu`) — sans ça, pip installe par défaut la
+variante CUDA (plusieurs Go de bibliothèques NVIDIA inutiles ici, aucun GPU n'étant utilisé).
+
+### Évaluer la qualité de la recherche et du routage
+
+```bash
+python scripts/evaluate_search.py   # Hit@1/Hit@5 sur eval_questions.json (recherche de chercheurs)
+python scripts/evaluate_agents.py   # routage + donnees sur eval_agents.json (les 8 agents)
+```
 
 ## État d'avancement
 
@@ -150,14 +177,13 @@ Pipeline batch complet et validé (215/215 chercheurs, 5 708 publications) : pro
 d'expertise, graphe de collaboration, consortiums, tendances, stratégie de carrière — voir
 [`TRACE.md`](TRACE.md) pour le détail étape par étape.
 
-Couche chatbot fonctionnelle : recherche hybride embeddings+BM25, 8 agents spécialisés,
-orchestrateur (règles + LLM + résolution floue des noms), API + interface testées de bout en
-bout. Limites connues :
-- pas de vrai index vectoriel (recherche brute-force en mémoire — largement suffisant à cette
-  échelle, voir la note technique ci-dessous) ;
+Couche chatbot fonctionnelle : recherche hybride embeddings (index vectoriel FAISS) + BM25,
+8 agents spécialisés, orchestrateur (règles + LLM + résolution floue des noms), déploiement
+Docker Compose, API + interface testées de bout en bout (navigateur + evaluate_agents.py,
+19/19 en routage+données). Limites connues :
 - 23/215 chercheurs sans compétences indexées (lacune de la collecte en amont, non corrigée) ;
-- évaluation limitée à la recherche de chercheurs (15 questions) — pas encore étendue aux
-  7 autres agents.
+- la synthèse LLM finale (réponse en langage naturel) reste parfois indisponible (modèle
+  gratuit rate-limité) — les données brutes s'affichent toujours en repli.
 
 Notes techniques complémentaires : [`rapport_technique.html`](rapport_technique.html) (état du
 code, architecture) et un rapport d'architecture RAG dédié (embeddings, tokenisation, bases

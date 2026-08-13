@@ -1,0 +1,41 @@
+services:
+  api:
+    build: .
+    command: uvicorn api_app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./scopus_data.db:/app/scopus_data.db
+      - ./data:/app/data
+      - hf_cache:/app/.cache/huggingface
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      # Le premier demarrage charge le modele d'embeddings ET construit les index
+      # (FAISS, BM25) sur 215 chercheurs + 5708 publications -- plus long qu'un
+      # simple démarrage de serveur, d'ou une marge large avant le premier check.
+      start_period: 90s
+    restart: unless-stopped
+
+  app:
+    build: .
+    command: streamlit run app_proto.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./scopus_data.db:/app/scopus_data.db
+      - ./data:/app/data
+      - hf_cache:/app/.cache/huggingface
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf_cache:

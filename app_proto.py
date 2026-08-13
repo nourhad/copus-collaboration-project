@@ -1,16 +1,24 @@
+import os
+
 import requests
 import streamlit as st
 
 from text_utils import normalize_text
 
-CO_RESEARCHERS_URL = "http://127.0.0.1:8000/co-researchers"
-FILTERS_URL = "http://127.0.0.1:8000/filters"
-PUBLICATIONS_URL = "http://127.0.0.1:8000/search-publications"
-SUJETS_PORTEURS_URL = "http://127.0.0.1:8000/sujets-porteurs"
-CONSORTIUMS_URL = "http://127.0.0.1:8000/consortiums"
-STRATEGIE_URL = "http://127.0.0.1:8000/strategie"
-COLLAB_RECO_URL = "http://127.0.0.1:8000/collaboration-recommendations"
-AGENT_URL = "http://127.0.0.1:8000/agent"
+# En local, l'API tourne sur la meme machine (127.0.0.1). En conteneur Docker, les
+# deux services sont dans des conteneurs separes : API_BASE_URL doit alors pointer
+# vers le nom du service Docker Compose (ex: "http://api:8000"), pas 127.0.0.1 qui
+# ferait reference au conteneur Streamlit lui-meme.
+API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
+
+CO_RESEARCHERS_URL = f"{API_BASE_URL}/co-researchers"
+FILTERS_URL = f"{API_BASE_URL}/filters"
+PUBLICATIONS_URL = f"{API_BASE_URL}/search-publications"
+SUJETS_PORTEURS_URL = f"{API_BASE_URL}/sujets-porteurs"
+CONSORTIUMS_URL = f"{API_BASE_URL}/consortiums"
+STRATEGIE_URL = f"{API_BASE_URL}/strategie"
+COLLAB_RECO_URL = f"{API_BASE_URL}/collaboration-recommendations"
+AGENT_URL = f"{API_BASE_URL}/agent"
 
 AGENT_LABELS = {
     "researcher_search": "Recherche de chercheurs",

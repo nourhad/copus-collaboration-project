@@ -1,0 +1,20 @@
+# donnees generees, montees en volume plutot que copiees dans l'image
+scopus_data.db
+data/output/
+
+# environnements et caches locaux
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# artefacts de session / logs / secrets
+*.log
+.env
+historique.md
+vs_install.log
+
+# outillage hors-scope de l'image (tests navigateur, node_modules eventuels)
+node_modules/
+.git/
