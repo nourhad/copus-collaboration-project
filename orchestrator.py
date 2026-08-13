@@ -86,8 +86,14 @@ _NAME_QUERY_PATTERNS = (
     re.compile(r"profil\s+de\s+(.+?)\s*\??$", re.IGNORECASE),
     re.compile(r"parle[- ]moi\s+de\s+(.+?)\s*\??$", re.IGNORECASE),
     # "publications/articles de X" = nom d'auteur attendu, pas un sujet (peu ambigu,
-    # donc actif meme hors du repli generique "pour/avec X").
-    re.compile(r"(?:publications?|articles?)\s+de\s+([a-zà-ÿ.\-]+(?:\s+[a-zà-ÿ.\-]+){0,2})\s*\??$", re.IGNORECASE),
+    # donc actif meme hors du repli generique "pour/avec X"). S'arrete avant une
+    # clause "sur/concernant ..." (ex: "publication de X sur le cancer") au lieu
+    # d'exiger que le nom soit tout en fin de phrase.
+    re.compile(
+        r"(?:publications?|articles?)\s+de\s+([a-zà-ÿ.\-]+(?:\s+[a-zà-ÿ.\-]+){0,2}?)"
+        r"(?=\s+(?:sur|concernant|au\s+sujet\s+de|à\s+propos\s+de)\b|\s*\??$)",
+        re.IGNORECASE,
+    ),
     # "chercheur X" = nom propre attendu juste apres -- mais pas "chercheur de/en/du
     # informatique" (une description de domaine, pas un nom : cette formulation doit
     # plutot passer par la recherche semantique classique).
@@ -115,7 +121,11 @@ _RULES = (
         "collaboration",
     ),
     (
-        re.compile(r"co-?chercheurs?|co-?auteurs?|collaborateurs?\s+potentiels?", re.IGNORECASE),
+        re.compile(
+            r"co-?chercheurs?|co-?auteurs?|collaborateurs?\s+potentiels?|"
+            r"(?:pourrait|pourrais|peut|pourra)\s+collaborer|collaborer\s+avec",
+            re.IGNORECASE,
+        ),
         "co_researcher",
     ),
     (re.compile(r"consortiums?", re.IGNORECASE), "consortium"),
@@ -159,14 +169,20 @@ def _rule_based_plan(question: str, context: Dict[str, Any]) -> Optional[List[Di
         params: Dict[str, Any] = {}
 
         if "researcher_name" in agent_module.PARAMS:
+            required = agent_module.PARAMS["researcher_name"]["required"]
+            # Le repli generique "pour X"/"avec X" n'est fiable que lorsque l'agent
+            # EXIGE un nom (strategie/co-chercheurs/collaboration) : la question a de
+            # bonnes chances de nommer une personne. Pour un parametre optionnel
+            # (ex: publication_search), "pour X" decrit souvent un sujet, pas un nom
+            # (ex: "articles ... pour le cancer" ne doit pas capturer "le cancer").
             name = (
                 _extract_researcher_name(question)
-                or _extract_name_query(question, include_generic=True)
+                or _extract_name_query(question, include_generic=required)
                 or context.get("researcher_name")
             )
             if name:
                 params["researcher_name"] = name
-            elif agent_module.PARAMS["researcher_name"]["required"]:
+            elif required:
                 # Mot-cle reconnu mais aucun nom disponible nulle part : pas assez
                 # sur pour router aveuglement, on laisse le LLM tenter mieux.
                 return None

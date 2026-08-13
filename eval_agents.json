@@ -1,0 +1,108 @@
+[
+  {
+    "note": "routage : question de suivi sans nom, doit reutiliser le contexte de conversation",
+    "question": "et ses co-chercheurs ?",
+    "context": { "researcher_name": "SAMIR.CHTITA", "laboratoire": null, "etablissement": null },
+    "expected_agent": "co_researcher",
+    "check": { "type": "nonempty" }
+  },
+  {
+    "note": "routage : formulation ambigue sans mot-cle explicite, doit passer par le LLM (aucune regle ne matche)",
+    "question": "chercheurs en corrosion",
+    "expected_agent": "researcher_search",
+    "check": { "type": "keywords_in_skills", "keywords": ["corrosion", "steel", "inhibitor"] }
+  },
+
+  {
+    "question": "chercheurs travaillant sur le docking moleculaire",
+    "expected_agent": "researcher_search",
+    "check": { "type": "keywords_in_skills", "keywords": ["docking", "molecular docking", "admet"] }
+  },
+
+  {
+    "question": "quels articles parlent du machine learning pour le cancer",
+    "expected_agent": "publication_search",
+    "check": { "type": "keywords_in_text", "keywords": ["machine learning", "cancer", "breast cancer"] }
+  },
+  {
+    "question": "publications de ELHABIB.BENLAHMAR",
+    "expected_agent": "publication_search",
+    "check": { "type": "all_same_author", "expected_author": "ELHABIB.BENLAHMAR" }
+  },
+  {
+    "question": "donne moi le resume de la publication de ibn hmar sur le breast cancer",
+    "expected_agent": "publication_search",
+    "check": { "type": "all_same_author", "expected_author": "ELHABIB.BENLAHMAR" }
+  },
+
+  {
+    "question": "avec qui pourrait collaborer SAMIR.CHTITA",
+    "expected_agent": "co_researcher",
+    "check": { "type": "nonempty" }
+  },
+  {
+    "question": "co-chercheurs potentiels pour ibnhmar",
+    "expected_agent": "co_researcher",
+    "check": { "type": "nonempty" }
+  },
+
+  {
+    "question": "suggestions de consortiums multi-laboratoires",
+    "expected_agent": "consortium",
+    "check": { "type": "nonempty" }
+  },
+  {
+    "question": "consortiums pour le laboratoire biologie et sante",
+    "expected_agent": "consortium",
+    "check": { "type": "contains_in_field", "field": "laboratoires", "keyword": "Biologie" }
+  },
+
+  {
+    "question": "quels sont les sujets porteurs en ce moment",
+    "expected_agent": "trends",
+    "check": { "type": "sorted_desc", "field": "croissance" }
+  },
+  {
+    "question": "tendances de recherche actuelles",
+    "expected_agent": "trends",
+    "check": { "type": "nonempty" }
+  },
+
+  {
+    "question": "quelle strategie pour SAMIR.CHTITA",
+    "expected_agent": "strategy",
+    "check": { "type": "required_fields", "fields": ["enseignant_chercheur", "laboratoire", "h_index"] }
+  },
+  {
+    "question": "quelle strategie pour ibnhmar",
+    "expected_agent": "strategy",
+    "check": { "type": "required_fields", "fields": ["enseignant_chercheur", "laboratoire", "h_index"] }
+  },
+
+  {
+    "question": "recommandations de collaboration inter-laboratoire pour ABDESLAM.ELASSYRY",
+    "expected_agent": "collaboration",
+    "check": { "type": "nonempty" }
+  },
+
+  {
+    "question": "qui est SAMIR.CHTITA",
+    "expected_agent": "researcher_profile",
+    "check": { "type": "resolved_name", "expected_name": "SAMIR.CHTITA" }
+  },
+  {
+    "question": "qui est ibnhmar",
+    "expected_agent": "researcher_profile",
+    "check": { "type": "resolved_name", "expected_name": "ELHABIB.BENLAHMAR" }
+  },
+  {
+    "question": "dit moi le chercheur ibn hmar",
+    "expected_agent": "researcher_profile",
+    "check": { "type": "resolved_name", "expected_name": "ELHABIB.BENLAHMAR" }
+  },
+  {
+    "question": "profil de samir chtita",
+    "expected_agent": "researcher_profile",
+    "check": { "type": "resolved_name", "expected_name": "SAMIR.CHTITA" }
+  }
+]
